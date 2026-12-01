@@ -249,3 +249,27 @@ def test_post_ids_are_authoritative_over_post_term_lists(data: BuildData) -> Non
     kod = next(t for t in data.terms if t.slug == "kod")
     assert kod.post_ids
     assert [p.id for p in data.posts_for(kod)] == list(kod.post_ids)
+
+
+def test_featured_tag_gets_no_feed(data: BuildData, cfg: Config) -> None:
+    """_featured is WordPress's internal front-page tag; it must not get a feed
+    set even though WordPress reports it as a public term (operator 2026-11-25)."""
+    from dataclasses import replace
+
+    kod = next(t for t in data.terms if t.slug == "kod")
+    featured = replace(
+        kod,
+        id=999,
+        slug="_featured",
+        name="_featured",
+        link=kod.link.replace("/tag/kod/", "/tag/_featured/"),
+        feed_link=kod.feed_link.replace("/tag/kod/", "/tag/_featured/"),
+        atom_link=kod.atom_link.replace("/tag/kod/", "/tag/_featured/"),
+    )
+    data.terms.append(featured)
+    cfg.site_dir.mkdir(parents=True)
+    feeds = generate(data, cfg)
+    feeds.write_all(cfg)
+    assert "tag/_featured" not in feeds.term_links
+    assert not (cfg.site_dir / "tag/_featured").exists()
+    assert (cfg.site_dir / "tag/kod/feed.xml").is_file()

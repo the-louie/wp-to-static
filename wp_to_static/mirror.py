@@ -28,7 +28,10 @@ WGET_BASE = ["wget", "--no-cache", "--no-cookies"]
 # Paths the recursive crawl must not follow. Feeds are excluded because we
 # publish our own; comment/author/admin/REST paths have no place in a static
 # mirror.
-CRAWL_EXCLUDES = ["wp-json", "author", "comments", "wp-admin"]
+# tag/_featured is WordPress's internal front-page tag, not a real archive
+# (operator 2026-11-25: "remove + exclude"); it is also kept out of the sitemap
+# and the feeds via Config.sitemap_exclude / feed_exclude.
+CRAWL_EXCLUDES = ["wp-json", "author", "comments", "wp-admin", "tag/_featured"]
 
 # Which WordPress sitemap providers to publish. post_tag was briefly dropped
 # (2026-11-24) when the 35 tag archives were thin, but the operator chose to

@@ -181,6 +181,25 @@ def test_empty_categories_stay_out_of_the_sitemap(cfg: Config) -> None:
     assert "category/uncategorised" not in out
 
 
+def test_featured_tag_is_never_published(cfg: Config) -> None:
+    """_featured is WordPress's internal front-page tag: not crawled, not in
+    the tag sitemap, no feed (operator 2026-11-25)."""
+    from wp_to_static.mirror import CRAWL_EXCLUDES
+
+    assert "tag/_featured" in CRAWL_EXCLUDES
+    assert "tag/_featured" in cfg.feed_exclude
+    doc = (
+        "<urlset>"
+        "<url><loc>https://h/tag/kod/</loc></url>"
+        "<url><loc>https://h/tag/_featured/</loc></url>"
+        "</urlset>"
+    )
+    out, removed = filter_sitemap_urls(doc, cfg.sitemap_exclude)
+    assert removed == 1
+    assert "tag/kod" in out
+    assert "_featured" not in out
+
+
 def test_full_offline_build(mirror: Config) -> None:
     """Everything except crawl/sitemaps/upload, which need a live WordPress."""
     assert build(mirror, {"cleanup", "rewrite", "overlay", "bake"}, make_args()) == 0

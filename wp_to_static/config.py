@@ -89,7 +89,9 @@ class Config:
     author_page: str | None = "/who-am-i/"
     # Archive directories that should not get a feed, even though the term is
     # public. Keyed the same way as feeds.site_relative().
-    feed_exclude: tuple[str, ...] = ("category/about",)
+    # tag/_featured is WordPress's internal front-page tag (operator
+    # 2026-11-25: "remove + exclude"); it also stays out of the crawl and sitemap.
+    feed_exclude: tuple[str, ...] = ("category/about", "tag/_featured")
     # Paths to strip from the fetched sitemaps before they publish. WordPress
     # lists every public URL, but some should not be advertised to crawlers:
     # `lost` is the 404 target; `category/about` and `category/uncategorised` are
@@ -100,6 +102,7 @@ class Config:
         "category/about",
         "category/uncategorised",
         "lost",
+        "tag/_featured",
     )
     # A build that publishes fewer pages than the last one is assumed to be a
     # failure rather than an edit. Small shrinks warn and can be overridden;

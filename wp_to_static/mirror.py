@@ -198,8 +198,9 @@ def fetch_sitemaps(cfg: Config) -> list[str]:
     (wp_sitemaps_max_urls), so a site that grew past that silently lost the
     remainder.
     """
-    fetch(f"{cfg.local_origin}/wp-sitemap-index.xsl", cfg.site_dir / "sitemap-index.xsl")
-    fetch(f"{cfg.local_origin}/wp-sitemap.xsl", cfg.site_dir / "sitemap.xsl")
+    # WordPress 7.2 no longer serves these (404 since 2026-12-11); _overlay/ ships our own copies.
+    fetch(f"{cfg.local_origin}/wp-sitemap-index.xsl", cfg.site_dir / "sitemap-index.xsl", required=False)
+    fetch(f"{cfg.local_origin}/wp-sitemap.xsl", cfg.site_dir / "sitemap.xsl", required=False)
 
     written: list[str] = []
     for provider in SITEMAP_PROVIDERS:

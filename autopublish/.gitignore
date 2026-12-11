@@ -2,3 +2,4 @@ state.json
 state.json.tmp
 *.log
 .lock
+.alert-offset

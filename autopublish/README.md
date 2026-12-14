@@ -50,3 +50,9 @@ Credentials come through the publisher in `/code/misc/blog/texts/louie.se/publis
 
 Deploys never delete files on the server, so a page dropped from the build stays live until
 someone removes it.
+
+## guard_lou22.py (one-shot, 2026-12-18..20)
+
+Cron `0 7 18,19,20 12 *`. If `v1.19.0-lou-22` is not a full release on sweden-mesh/MeshCore-lou,
+it sets the lou22 auto-scope, release and index posts (WP 1088, 1077, 1078) back to draft when they
+are due within 24 h, and writes an ALERT line. Remove the script and its cron line after 2026-12-20.

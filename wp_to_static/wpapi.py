@@ -326,4 +326,7 @@ def _fetch_via_rest(cfg: Config) -> BuildData:
         site_feed_rss=f"{cfg.local_origin}/feed/",
         site_feed_atom=f"{cfg.local_origin}/feed/atom/",
     )
-    return BuildData(site=site, terms=terms, posts=posts, from_plugin=False)
+    # Published pages, so fetch_missing_pages can mirror ones nothing links to
+    # (e.g. a privacy policy page only linked from outside the site).
+    urls = [raw["link"] for raw in _rest_collection(cfg, "pages", {"_fields": "link"})]
+    return BuildData(site=site, terms=terms, posts=posts, urls=urls, from_plugin=False)

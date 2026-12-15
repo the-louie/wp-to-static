@@ -1,0 +1,5 @@
+{
+  "1129": {"post": "wildcard cert", "open": "rewrite the 'not renewed yet' paragraph with the first automatic renewal (~2027-01-03): check the served serial changed on all consumers; consider a link to the Pi-hole post (both tell the FTL-blink story)"},
+  "1168": {"post": "DMARC reports", "open": "the relay cert's first real renewal (due 2026-12-28): check it happened, put the 'end of December' sentence in past tense; re-check Google DKIM for louie.se and the last Mailgun host before the closing"},
+  "1170": {"post": "Zigbee Aqara", "open": "ask hass for the current count of still-silent Aqara sensors and rewrite the 'three are still silent' paragraph"}
+}

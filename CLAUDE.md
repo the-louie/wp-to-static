@@ -9,8 +9,7 @@ context an agent needs on top of it.
 ## State of the project
 
 The bash + Node pipeline (`mkstatic.sh`, `textreplace_*.sh`, `bake-js.js`) is
-**gone**; the port to Python is done and lives on `main`. There are no other
-branches. `./mkstatic.sh` is now a thin wrapper that builds the venv and calls
+**gone**; the port to Python is done and lives on `main`. `./mkstatic.sh` is now a thin wrapper that builds the venv and calls
 `python -m wp_to_static`. So "convert to a well-formed Python project" is
 already achieved — further work is refinement, not conversion.
 
@@ -33,8 +32,8 @@ post guids and content URLs baked at creation time still point at them.
 
 Needs `wget`, `curl`, `rsync`, and `uv` on PATH. `--upload` is opt-in; the bare
 command from the wrapper adds it. The `verify` stage refuses to upload a build
-that lost pages or leaked a WordPress fingerprint, so publishing by habit is
-safe.
+that lost pages or leaked a WordPress fingerprint. An upload changes the live
+site, so run one by hand only on the operator's go.
 
 ## Where things live
 
@@ -52,6 +51,8 @@ safe.
 - `_server/` — nginx include snippets, **deployed manually**, never rsynced.
   `louie-legacy-paths.conf` must be live *before* the first scrubbed upload, or
   already-published `/wp-content/` URLs 404.
+- `autopublish/` — cron jobs that put scheduled posts on the live site when their time comes; see its
+  `README.md`. Run by the blog session (`/code/misc/blog/texts`).
 - `TODO.md` — carried-over review items. `__doc/code_reviews/` — past reviews.
 
 ## Conventions / gotchas

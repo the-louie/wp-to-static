@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Add "next part" links to the Atari test-rig series once each next part is live.
 
-Operator 2026-12-15 via PM ("1 yes / 2 a"): when each rig part goes live (2027-04-10,
-04-17, 04-24), link it from the part before it (live edit + rebuild).
-Cron runs this at :20 every hour 09-12 on 2027-04-10, 17 and 24. For each pair whose next
+Operator 2026-12-15 via PM ("1 yes / 2 a"): when each rig part goes live (2027-07-20,
+08-02, 08-15; moved 2026-12-24 with the 13-day schedule), link it from the part before it (live edit + rebuild).
+Cron runs this at :20 every hour 09-12 on those days. For each pair whose next
 part answers 200, the plain "next post" sentence in the earlier part becomes a link, then
 the site is rebuilt and checked. Alerts PM if a link isn't live by the 12:20 run.
-Remove the cron line after 2027-04-24.
+Remove the cron lines after 2027-08-15.
 """
 import datetime, fcntl, os, subprocess, sys, urllib.request
 

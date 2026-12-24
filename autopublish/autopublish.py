@@ -12,6 +12,8 @@ Run from cron every 5 minutes (see README.md). Each run:
 3. Otherwise it runs ../mkstatic.sh at nice 15 and checks that every new post's
    live URL answers 200. A post that answers 200 is recorded as live. A post that
    doesn't is tried again on the next run, at most MAX_ATTEMPTS times.
+4. Sends the sitemap to Google Search Console when a post went live, because Google
+   can leave it unread for weeks. If that fails it is only logged.
 
 The operator approved this on 2026-12-02: scheduled posts go live on their dates
 without asking first. Records (published.md, corpus) are still done by hand; the
@@ -38,6 +40,7 @@ BUILD_LOG = os.path.join(HERE, "last-build.log")
 LOCK = os.path.join(HERE, ".lock")
 LIVE_BASE = "https://louie.se"
 UPLOAD_TARGET = "static5:/mnt/storage/louie.se/www2/"
+GSC = "/code/Mesh-Health/planning/meshcore-jkp.se/tools/gsc.py"  # reads its own credentials
 MAX_ATTEMPTS = 3          # deploy tries per post before it is given up on
 MIN_MEM_KB = 1_000_000    # the build peaks at ~70 MB; refuse below 1 GB free anyway
 LOG_KEEP_LINES = 2000
@@ -103,6 +106,19 @@ def mem_available_kb():
         if line.startswith("MemAvailable:"):
             return int(line.split()[1])
     return 0
+
+
+def submit_sitemap():
+    """Tell Google that the sitemap has changed. Never raises: the posts are already live."""
+    try:
+        r = subprocess.run([sys.executable, GSC, "submit", "sc-domain:louie.se", f"{LIVE_BASE}/sitemap.xml"],
+                           capture_output=True, text=True, timeout=60)
+        # gsc.py exits 0 even when Google says no; only {"ok": true} means accepted
+        ok = r.returncode == 0 and json.loads(r.stdout).get("ok") is True
+    except Exception:
+        ok = False
+    log("sitemap sent to Search Console" if ok else "sitemap was not accepted by Search Console; send it by hand")
+    return ok
 
 
 def load_state():
@@ -175,6 +191,8 @@ def run(seed=False):
             else:
                 log(f"NOT LIVE {url} (status {code}), try {n} of {MAX_ATTEMPTS}")
     save_state(state)
+    if failed < len(new):
+        submit_sitemap()
     return 1 if failed else 0
 
 

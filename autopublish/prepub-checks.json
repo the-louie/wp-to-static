@@ -13,7 +13,7 @@
   },
   "1233": {
     "post": "light state check",
-    "open": "ask hass for fresh numbers (checks, corrections, dead lamps) and update the ending; due 2027-01-06"
+    "open": "ask hass for fresh numbers (checks, corrections, dead lamps) and update the ending"
   },
   "1237": {
     "post": "Cloudflare/Googlebot",

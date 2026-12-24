@@ -13,7 +13,7 @@
   },
   "1233": {
     "post": "light state check",
-    "open": "ask hass for fresh numbers (checks, corrections, dead lamps) and update the ending"
+    "open": "ask hass for fresh numbers (checks, corrections, dead lamps) and update the ending; \"corrected exactly nothing\" is untrue since 2026-12-24; rewrite the \"pressed a switch in the last three hours\" sentence (only app/dashboard presses count today, hass confirms)"
   },
   "1237": {
     "post": "Cloudflare/Googlebot",

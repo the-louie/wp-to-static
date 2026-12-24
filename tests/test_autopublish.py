@@ -9,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "autopublish"))
 ap = pytest.importorskip("autopublish")
+alert_pm = pytest.importorskip("alert_pm")
 
 
 @pytest.fixture
@@ -27,6 +28,8 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(ap.subprocess, "run", lambda *a, **k: NS(returncode=w.build))
 
     def submit():
+        # saved first, so a run killed while talking to Google doesn't deploy the post again
+        assert "2" in json.loads(w.state.read_text())["live"]
         w.submits += 1
     monkeypatch.setattr(ap, "submit_sitemap", submit)
     return w
@@ -89,3 +92,4 @@ def test_a_failure_is_logged_and_never_raises(google, answer):
     google.answer = answer
     assert ap.submit_sitemap() is False
     assert "not accepted" in google.log.read_text()
+    assert not alert_pm.BAD.search(google.log.read_text())   # a missed sitemap is no reason to wake anyone

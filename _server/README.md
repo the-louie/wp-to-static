@@ -14,6 +14,7 @@ nothing, and because it sat in `_overlay/` it was published at
 |---|---|
 | `louie-feeds.conf` | feed Content-Types, `index.xml` directory index, feed-only CORS |
 | `louie-legacy-paths.conf` | keeps `/wp-content/` and `/wp-includes/` URLs alive after the scrub rename |
+| `louie-old-addresses.conf` | 14 old addresses that redirect to the page that replaced them; live as `old-addresses.conf` since 2026-12-24 |
 | `louie-security-headers.conf` | the security headers, included from both places below |
 
 **Both are snippets to include inside your existing `server { }` block.**

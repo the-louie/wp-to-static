@@ -1,5 +1,6 @@
 # Backlog — done log (what was done, newest first)
 
+- 2026-12-25 · Replaced the outdated guard_lou22 section in the autopublish README with a table of the four other jobs, as they are in the crontab. · evidence: `autopublish/README.md` · (was B-018 "Correct the outdated part of autopublish/README.md")
 - 2026-12-25 · Copied `speed.js`, its tests and first result, and `check_redirects.py` from blog into `tools/`; tests went from 9 to 22 and the redirect check gave 0 wrong of 173 from here. · evidence: `tools/`, `__doc/code_reviews/20261225-1030_speed-and-redirect-checks-tests.md` · (was B-017 "Take the speed and redirect checks into this repo")
 - 2026-12-25 · Took over automatic publishing, the site builder, the theme, redirects and page speed from blog; both sessions wrote the date in the handover. No job or cron line was changed. · evidence: `docs/handover/blog.md` sections 1 to 5 · differs: crosslink_mestalk.py stays with blog until its cron line is removed after 2026-12-29 · (was B-016 "Confirm the takeover from blog")
 - 2026-11-24 · Put the tag sitemap back, after all 35 tag pages got their own canonical and heading in the theme; the empty category uncategorised was excluded. · evidence: b60630a, `mirror.SITEMAP_PROVIDERS` checked 2026-12-25 · (was B-011 "Restore the post_tag sitemap once tag pages are real")

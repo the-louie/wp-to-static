@@ -52,8 +52,15 @@ Credentials come through the publisher in `/code/misc/blog/texts/louie.se/publis
 Deploys never delete files on the server, so a page dropped from the build stays live until
 someone removes it.
 
-## guard_lou22.py (one-shot, 2026-12-18..20)
+## The other jobs in this folder
 
-Cron `0 7 18,19,20 12 *`. If `v1.19.0-lou-22` is not a full release on sweden-mesh/MeshCore-lou,
-it sets the lou22 auto-scope, release and index posts (WP 1088, 1077, 1078) back to draft when they
-are due within 24 h, and writes an ALERT line. Remove the script and its cron line after 2026-12-20.
+All are lines in the same user crontab.
+
+| Job | When | What it does | Ends |
+|---|---|---|---|
+| `alert_pm.py` | every 5 minutes | copies failure lines from the log to `/srv/share/pm/blog-autopublish-alert.log` | stays |
+| `prepub_guard.py` | 07:00 every day | sets a post back to draft when it is due within 48 h and still listed in `prepub-checks.json`; reminds PM 7 days before. blog keeps the list | when the list is `{}` |
+| `crosslink_mestalk.py` | 2026-12-29, 00:20 to 06:20 | links the English MeSTalk post to the Swedish one | blog removes it after that day |
+| `rig_nextlinks.py` | 2027-08-28, 09-11 and 09-25, 09:20 to 12:20 | adds "next part" links in the Atari rig series | after 2027-09-25 |
+
+`guard_lou22.py` has no cron line any more. It checked that lou-22 was released before its posts went out in December 2026.

@@ -2,14 +2,16 @@
 Usage: check_redirects.py [base address]"""
 import re, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-B = sys.argv[1] if len(sys.argv) > 1 else 'https://louie.se'
+B = (sys.argv[1] if len(sys.argv) > 1 else 'https://louie.se').rstrip('/')
 class No(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a): return None
 O = urllib.request.build_opener(No)
 def get(p):
     try: r = O.open(urllib.request.Request(B + p, headers={'User-Agent': 'curl/8'}), timeout=20)
     except urllib.error.HTTPError as e: r = e
-    return r.status, re.sub(r'^https?://[^/]+', '', r.headers.get('Location') or '')
+    except OSError as e: return 0, repr(e)   # no answer: reported as BAD like any other wrong answer
+    # Only our own address is taken off, so a redirect to another host or to http is wrong.
+    return r.status, (r.headers.get('Location') or '').removeprefix(B)
 M = {f'/{c}/': f'/category/{c}/' for c in ('projects', 'random', 'experiments')}
 for s, c in {'an-irc-bot-called-landlady': 'projects', 'stealthy-meshcore-builds-plastic-and-paint': 'projects', 'dropped-ceiling-attachments': 'experiments',
              'graph-nordpool-prices-in-home-assistant': 'random', 'problems-with-forced-mesh-node-status-in-esp-idf': 'random', 'quick-and-dirty-phone-stand': 'random', 'timelapse': 'random'}.items(): M[f'/uncategorised/{s}/'] = f'/{c}/{s}/'
@@ -19,7 +21,9 @@ M.update({'/projects/second-real-keyboard-prototype/': '/projects/ursa-inspired-
 pages = ['/', '/feed.xml', '/robots.txt', '/dumpster/', '/OERF-6/']
 for m in ('posts-post-1', 'posts-page-1', 'taxonomies-category-1', 'taxonomies-post_tag-1'):
     x = O.open(urllib.request.Request(f'{B}/sitemap-{m}.xml', headers={'User-Agent': 'curl/8'}), timeout=20).read().decode()
-    pages += re.findall(r'<loc>https?://[^/]+([^<]*)</loc>', x)
+    found = re.findall(r'<loc>https?://[^/]+([^<]*)</loc>', x)
+    if not found: sys.exit(f'no pages in sitemap-{m}.xml, the check is not reliable')
+    pages += found
 if len(pages) < 100: sys.exit(f'only {len(pages)} pages found in the sitemaps, the check is not reliable')
 want = [(v, (301, b)) for a, b in M.items() for v in (a, a[:-1], a + 'index.html')]
 want += [(u, (200, '')) for u in dict.fromkeys(pages + list(M.values()))] + [('/projects/no-such-page/', (404, ''))]

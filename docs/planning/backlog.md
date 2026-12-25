@@ -7,22 +7,14 @@ Finished and dropped rows: [backlog-done.md](./backlog-done.md). Each blocked ro
 
 ## Last grooming 2026-12-25
 
-Checked again after Sprint 03. The three rows the operator said go for (font, page jump, pictures) went into Sprint 04.
-Every row below waits for a date.
+After the operator's answers "173 A" and "174 A" the fade-in and the lighter pictures went into Sprint 05. Every row below waits
+for a date.
 
 ## Open
 
 - [ ] **B-020 · Build louie.se once after blog links WP 842 to WP 1309** · 0.5h · prio P2 · src: blog 2026-12-25 · waits for: 2026-12-29 after 15:49, blog's message with the operator's yes
       WP 1309 (why I built MeshCore Sverige) goes live by itself at 15:49; check that it did. Then build and upload as in the handover,
       section 2, and answer blog with the time and the check. Done when the live WP 842 page links to WP 1309.
-- [ ] **B-023 · Show the category and tag pages at once, without the fade-in** · 1h · prio P2 · src: Sprint 04 T-01 · waits for: question 173
-      `data-uk-scrollspy` with `visibility: hidden` in the theme's `partials/content-loop.php`, `entry-header.php`, `functions.php` and
-      `inc/eisai-template-functions.php`. Done when speed.js reports the main content of /category/projects/ on a phone within 2.5 s.
-- [ ] **B-025 · Lighter pictures: WebP copies, and a 480 px size** · 6h · prio P2 · src: Sprint 04 T-03 · waits for: question 174
-      The builder makes WebP copies of the pictures that pages show and points `src` and `srcset` at them; originals stay for the
-      lightbox, feeds and og:image. Test 2026-12-25: 25 PNG 17.6 → 1.5 MB, 21 JPG 4.5 → 2.6 MB at quality 82 (Pillow, a new
-      dependency). Also a 480 px copy: 94 files are too large mostly because 720 px is the smallest there is. Keep converted files
-      between builds, so that autopublish stays fast. Done when `tools/pictures.js` finds at most 10 files too large.
 - [ ] **B-014 · Remove the style sheet backup on docker4** · 0.5h · prio P3 · src: handover blog, open row 3 · waits for: 2027-01-08
       `/root/style.css.louie-theme.bak-20261224`. Same sha256 as git c73b440 on 2026-12-25.
       Operator, typed 2026-12-25: "question 127, delete after jan 7". Delete only this file, without asking again.

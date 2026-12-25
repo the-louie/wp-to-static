@@ -121,6 +121,11 @@ class Config:
         return self.repo_dir / ".wpts-state.json"
 
     @property
+    def picture_cache(self) -> Path:
+        """Converted pictures, kept between builds since base_dir is wiped."""
+        return self.repo_dir / ".webp-cache"
+
+    @property
     def site_dir(self) -> Path:
         """Root of the mirrored tree: <base_dir>/localhost:8000."""
         return self.base_dir / self.local_url

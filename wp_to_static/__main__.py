@@ -15,7 +15,7 @@ import urllib.request
 from dataclasses import replace
 from pathlib import Path
 
-from . import bake, feeds, mirror, overlay, publish, scrub, verify, wpapi
+from . import bake, feeds, mirror, overlay, pictures, publish, scrub, verify, wpapi
 from .config import Config
 from .report import Report
 from .rewrite import FeedLink, rewrite_css, rewrite_html, rewrite_xml, site_feed_links
@@ -29,6 +29,7 @@ STAGES = (
     "rewrite",
     "assets",
     "scrub",
+    "pictures",
     "overlay",
     "bake",
     "verify",
@@ -216,6 +217,14 @@ def build(cfg: Config, stages: set[str], args: argparse.Namespace) -> int:
                 f"already exist: {detail}. The two would merge and inherit each "
                 "other's styling. Change the prefix in scrub.CLASS_RENAMES."
             )
+
+    # After scrub, which gives the uploads their public path, and before bake,
+    # which drops the quotes this stage looks for.
+    if "pictures" in stages:
+        stats = pictures.convert_tree(cfg)
+        log(f"pictures: {stats.summary()}")
+        for failure in stats.failed:
+            report.warn(f"picture kept in its original format: {failure}")
 
     if "overlay" in stages:
         copied = overlay.apply_overlay(cfg)

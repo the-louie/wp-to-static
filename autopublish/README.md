@@ -14,7 +14,7 @@ user timer, because cron kept running on 2026-09-28 when user@1001.service died.
 2. It compares the published posts with `state.json`, the posts already known to be live. If none
    are new, the run ends there quietly, with no build and no upload.
 3. If there are new posts, it checks that MemAvailable is at least 1 GB. The build peaks at about
-   70 MB, so fleet rule 5's 3 GB limit, which is for jobs over 1 GB, does not apply. It then runs
+   70 MB, or 0.5 GB for the seconds it takes to convert a new 12-megapixel photo, so fleet rule 5's 3 GB limit, which is for jobs over 1 GB, does not apply. It then runs
    `../mkstatic.sh` at nice 15 and requests each new post's live URL.
    - **200:** the post is recorded as live, and the sitemap is sent to Google Search Console (a failure there is
      only logged).

@@ -74,6 +74,14 @@ def upload(cfg: Config, *, dry_run: bool = False) -> None:
     if dry_run:
         command.insert(1, "--dry-run")
 
+    # Everything but the pages goes first, so that no visitor meets a page whose
+    # new pictures have not arrived: Cloudflare would remember the 404 for hours.
+    run_rsync([*command[:1], "--exclude=*.html", *command[1:]])
+    run_rsync(command)
+
+
+def run_rsync(command: list[str]) -> None:
+
     # stdout stays on the terminal (it is the file list); stderr is captured so
     # the per-file failures can be reported instead of scrolling past behind a
     # bare exit code. rsync writes one line per problem file, then a summary.

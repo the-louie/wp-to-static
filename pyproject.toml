@@ -5,6 +5,7 @@ description = "Static site generator for louie.se"
 requires-python = ">=3.11"
 dependencies = [
     "minify-html>=0.15",
+    "pillow>=11",
 ]
 
 [project.optional-dependencies]

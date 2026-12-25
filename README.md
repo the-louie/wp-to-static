@@ -39,7 +39,7 @@ site's corner cases. Yours will be different ones.
 ```
 WordPress ──wget──▶ mirror ──▶ cleanup ──▶ feeds ──▶ rewrite ──▶ assets
                                                                     │
-                             published ◀── verify ◀── bake ◀── overlay
+                published ◀── verify ◀── bake ◀── overlay ◀── pictures
 ```
 
 `wget` still does the crawling: its link-following and page-requisite discovery
@@ -57,6 +57,7 @@ dependency.
 | `rewrite` | URL rewriting, feed autodiscovery, scrubs the WordPress version |
 | `assets` | re-fetches referenced files the crawl could not reach |
 | `scrub` | removes WordPress fingerprints (see below) |
+| `pictures` | makes WebP copies and a 480 px size of the PNG and JPG pictures the pages show; links, share pictures and feeds keep the originals. Converted files stay in `.webp-cache/`: the first build takes about a minute longer, and the folder can be removed at any time |
 | `overlay` | copies `_overlay/`, substituting `__DOMAIN__` and `__EXPIRES__` |
 | `bake` | inlines CSS, minifies JS once per file, minifies HTML |
 | `verify` | refuses to publish a build that lost pages or leaked a fingerprint |

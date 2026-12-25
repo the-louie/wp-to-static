@@ -384,6 +384,32 @@ def test_upload_omits_directory_times(mirror: Config, monkeypatch) -> None:
     assert "--delete" not in seen["cmd"], "would destroy hand-placed content"
 
 
+
+@pytest.mark.parametrize("codes, runs", [((0, 0), 2), ((23, 0), 1)])
+def test_pages_are_uploaded_after_everything_they_point_at(mirror: Config, monkeypatch, codes, runs) -> None:
+    """A page that arrives before its new pictures shows them broken, and Cloudflare keeps the 404.
+    When the first round fails, no page is sent at all."""
+    from types import SimpleNamespace
+
+    from wp_to_static import publish
+
+    commands = []
+
+    def run(cmd, **_):
+        commands.append(cmd)
+        return SimpleNamespace(returncode=codes[len(commands) - 1], stderr="")
+
+    monkeypatch.setattr(publish.subprocess, "run", run)
+    if codes[0]:
+        with pytest.raises(publish.PublishError):
+            publish.upload(mirror, dry_run=True)
+    else:
+        publish.upload(mirror, dry_run=True)
+    assert len(commands) == runs
+    assert ["--exclude=*.html" in c for c in commands] == [True, False][:runs]
+    assert all("--dry-run" in c for c in commands)
+
+
 # --- security.txt Expires ---------------------------------------------------
 
 

@@ -6,4 +6,5 @@ __pycache__/
 .pytest_cache/
 .env
 .wpts-state.json
+.webp-cache
 _upload_log_*.log

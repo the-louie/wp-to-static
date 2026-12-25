@@ -1,0 +1,13 @@
+# Backlog — done log (what was done, newest first)
+
+- 2026-11-24 · Put the tag sitemap back, after all 35 tag pages got their own canonical and heading in the theme; the empty category uncategorised was excluded. · evidence: b60630a, `mirror.SITEMAP_PROVIDERS` checked 2026-12-25 · (was B-011 "Restore the post_tag sitemap once tag pages are real")
+- 2026-11-24 · Removed the three `/lost` lines from robots.txt, after nginx answered a real 404 and the page got noindex. · evidence: b60630a, `_overlay/robots.txt` checked 2026-12-25 · (was B-010 "Remove the /lost disallows from robots.txt")
+- 2026-11-24 · Took the tag sitemap out of the build. · evidence: faec6f8 · differs: reversed the same day by B-011 · (was B-009 "Drop the post_tag sitemap from the build")
+- 2026-11-24 · Filtered `/category/about/` and `/lost/` out of the sitemaps with `filter_sitemap_urls` and `config.sitemap_exclude`. · evidence: 9340f84 · (was B-008 "Filter dead and excluded URLs out of the fetched sitemaps")
+- 2026-11-24 · Made `--no-minify` leave the JavaScript alone too. · evidence: fef55c7, `bake.py` · (was B-007 "--no-minify does not disable JS minification")
+- 2026-11-24 · Set `EXCLUDE_MINIFY` to the 4 minified files the site ships and removed 3 dead entries, after a test in headless Chrome without errors. · evidence: 0a5933f, `bake.py` · (was B-006 "Settle the EXCLUDE_MINIFY list against the live theme", also in TODO.md)
+- 2026-11-23 · Changed the README's test count from 115 to 161. · evidence: 4a99219 · differs: the number was taken out altogether on 2026-11-24 (7132e73) · (was B-005 "Refresh README test count")
+- 2026-11-23 · Documented `--repo` and `--output` in the README. · evidence: 5517a4d · (was B-004 "Document or drop --repo / --output")
+- 2026-11-23 · Documented `--no-crosscheck` in the README and kept the flag. · evidence: 6d986df · (was B-003 "Document or remove --no-crosscheck")
+- 2026-11-23 · WRONG: the theme asset path was correct. `eisai-child/assets/` is the source path of the fonts that the build serves as `/assets/`. · evidence: b806461 · (was B-002 "Fix theme asset path")
+- 2026-11-23 · Made `scrub_xml` rename the wp-block classes in the feeds, so that verify passes. · evidence: 296986c · (was B-001 "Reconcile scrub vs verify on wp-block-* in feed CDATA")

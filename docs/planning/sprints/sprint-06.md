@@ -1,0 +1,25 @@
+# Sprint 06 — Clear every row that didn't really have to wait
+
+**Status:** in progress (opened 2026-12-25)
+**Current ticket:** —
+**Last completed:** —
+**Budget:** 2.5h estimated (band 20–40h; the two other rows wait for a date)
+
+## Goal
+Everything in the backlog that can be done today is done, and the operator has one question about the backups.
+
+## Demo
+The crontab has no comments without a job, `rowcheck.py free louie-site` lists nothing, and one question about the backups is on
+the board.
+
+## Tickets
+| ID | Title | Est h | Deps | From | Status | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-01 | Remove two old comment lines from the crontab | 0.5 | — | B-019 | todo | "daily guard: hold mccontrol" and "hold the auto-scope". Posts 944, 1088, 1077 and 1078 are live. Backup first; done when a compare shows exactly these two lines gone. |
+| T-02 | Correct the path of the SEO report in the old theme repository | 0.5 | — | B-024 | todo | `backlog.md` line 3 and `docs/planning/roadmap.md` line 9 in `louie.se-2022-theme`: `/srv/share/blog/reports/`. Commit only those two lines; four other files or changes there aren't ours. |
+| T-03 | Decide what to do with the old folder `/wp-content/` on the live site | 1 | — | B-028 | todo | Compare it with `/content/`, count the requests, write the proposal, correct `_server/README.md`. No change on the server. |
+| T-04 | Ask whether the site backup and the theme backups may be deleted | 0.5 | T-03 | B-015, B-026 | todo | One typed question with what each holds and its size. The deletion becomes a row that waits for the answer. |
+
+## Scope changes
+
+## Retro

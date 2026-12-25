@@ -1,0 +1,283 @@
+{
+ "measured": "2026-12-25T09:41:18.975Z",
+ "runs": 2,
+ "profiles": {
+  "phone": {
+   "width": 412,
+   "height": 823,
+   "dpr": 1.75,
+   "mobile": true,
+   "cpu": 4,
+   "kbps": 1600,
+   "rtt": 150
+  },
+  "computer": {
+   "width": 1350,
+   "height": 940,
+   "dpr": 1,
+   "mobile": false,
+   "cpu": 1,
+   "kbps": 10000,
+   "rtt": 40
+  }
+ },
+ "limits": {
+  "lcp": 2500,
+  "cls": 0.1,
+  "tbt": 200
+ },
+ "results": [
+  {
+   "page": "/",
+   "profile": "phone",
+   "ttfb": 160,
+   "fcp": 720,
+   "lcp": 2024,
+   "cls": 0.018,
+   "tbt": 62,
+   "load": 2476,
+   "kb": 391,
+   "requests": 17,
+   "lcpRange": [
+    2024,
+    2024
+   ],
+   "el": "P Here I have collected some of my favourite projects that I’v",
+   "biggest": [
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "44 kB Image https://louie.se/content/uploads/2026/12/mestalk-channel-720x450.png"
+   ],
+   "over": []
+  },
+  {
+   "page": "/",
+   "profile": "computer",
+   "ttfb": 54,
+   "fcp": 232,
+   "lcp": 516,
+   "cls": 0.035,
+   "tbt": 0,
+   "load": 676,
+   "kb": 574,
+   "requests": 20,
+   "lcpRange": [
+    240,
+    792
+   ],
+   "el": "IMG https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+   "biggest": [
+    "105 kB Image https://louie.se/content/uploads/2026/11/og-paperboard-720x378.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "52 kB Image https://louie.se/content/uploads/2026/11/og-nordpool-720x378.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "phone",
+   "ttfb": 161,
+   "fcp": 2774,
+   "lcp": 0,
+   "cls": 0.007,
+   "tbt": 12,
+   "load": 2619,
+   "kb": 434,
+   "requests": 17,
+   "lcpRange": [
+    0,
+    0
+   ],
+   "el": "",
+   "biggest": [
+    "71 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-768x538.png",
+    "63 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-768x432.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js"
+   ],
+   "over": [
+    "lcp"
+   ]
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "computer",
+   "ttfb": 51,
+   "fcp": 660,
+   "lcp": 660,
+   "cls": 0,
+   "tbt": 0,
+   "load": 593,
+   "kb": 581,
+   "requests": 20,
+   "lcpRange": [
+    636,
+    684
+   ],
+   "el": "A Who am I?",
+   "biggest": [
+    "70 kB Image https://louie.se/content/uploads/2026/12/lou22-companion-boards-720x405.png",
+    "65 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-720x504.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "48 kB Image https://louie.se/content/uploads/2026/12/upkeep-watchdog-docs-720x405.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/stafett/",
+   "profile": "phone",
+   "ttfb": 160,
+   "fcp": 692,
+   "lcp": 2016,
+   "cls": 0,
+   "tbt": 0,
+   "load": 2195,
+   "kb": 348,
+   "requests": 15,
+   "lcpRange": [
+    2016,
+    2016
+   ],
+   "el": "P A guy from the Makerspace has been asking me about MeshCore ",
+   "biggest": [
+    "48 kB Image https://louie.se/content/uploads/2026/12/delivery-states.png",
+    "46 kB Image https://louie.se/content/uploads/2026/12/set-it-for-sweden.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/stafett/",
+   "profile": "computer",
+   "ttfb": 49,
+   "fcp": 216,
+   "lcp": 450,
+   "cls": 0,
+   "tbt": 0,
+   "load": 420,
+   "kb": 348,
+   "requests": 15,
+   "lcpRange": [
+    448,
+    452
+   ],
+   "el": "P A guy from the Makerspace has been asking me about MeshCore ",
+   "biggest": [
+    "48 kB Image https://louie.se/content/uploads/2026/12/delivery-states.png",
+    "46 kB Image https://louie.se/content/uploads/2026/12/set-it-for-sweden.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/lou22-overview/",
+   "profile": "phone",
+   "ttfb": 161,
+   "fcp": 688,
+   "lcp": 2024,
+   "cls": 0.001,
+   "tbt": 7,
+   "load": 2095,
+   "kb": 330,
+   "requests": 14,
+   "lcpRange": [
+    2020,
+    2028
+   ],
+   "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
+   "biggest": [
+    "78 kB Image https://louie.se/content/uploads/2026/12/lou-firmware-picker.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/lou22-overview/",
+   "profile": "computer",
+   "ttfb": 52,
+   "fcp": 226,
+   "lcp": 444,
+   "cls": 0,
+   "tbt": 0,
+   "load": 422,
+   "kb": 330,
+   "requests": 14,
+   "lcpRange": [
+    444,
+    444
+   ],
+   "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
+   "biggest": [
+    "78 kB Image https://louie.se/content/uploads/2026/12/lou-firmware-picker.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/kobo-weather/",
+   "profile": "phone",
+   "ttfb": 159,
+   "fcp": 876,
+   "lcp": 2022,
+   "cls": 0,
+   "tbt": 4,
+   "load": 18663,
+   "kb": 4011,
+   "requests": 20,
+   "lcpRange": [
+    2020,
+    2024
+   ],
+   "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
+   "biggest": [
+    "3457 kB Media https://louie.se/content/uploads/2022/12/PXL_20210117_133859838.mp4",
+    "89 kB Image https://louie.se/content/uploads/2022/11/kobo_yr-768x1024.jpg",
+    "86 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2_qr-768x1025.jpg",
+    "60 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2-768x1025.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/kobo-weather/",
+   "profile": "computer",
+   "ttfb": 52,
+   "fcp": 418,
+   "lcp": 764,
+   "cls": 0,
+   "tbt": 0,
+   "load": 3525,
+   "kb": 4596,
+   "requests": 20,
+   "lcpRange": [
+    660,
+    868
+   ],
+   "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
+   "biggest": [
+    "3457 kB Media https://louie.se/content/uploads/2022/12/PXL_20210117_133859838.mp4",
+    "477 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2_qr.jpg",
+    "292 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2.jpg",
+    "49 kB Image https://louie.se/content/uploads/2022/11/kobo_yr-540x720.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2"
+   ],
+   "over": []
+  }
+ ]
+}

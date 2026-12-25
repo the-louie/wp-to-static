@@ -77,7 +77,7 @@ Old owner stops: 2026-12-25 (blog). New owner confirmed: 2026-12-25 (louie-site)
 
 - Rules: `_server/louie-old-addresses.conf`, 14 redirects. static5 runs a copy named `old-addresses.conf`. nginx there is
   hosting's: change the file here, then ask hosting to put it in.
-- Check: `python3 /code/misc/blog/texts/louie.se/seo/check_redirects.py`, 173 requests, 0 wrong on 2026-12-24.
+- Check: `python3 tools/check_redirects.py`, 173 requests, 0 wrong on 2026-12-24.
 - 287 old files were deleted from static5 on 2026-12-24 on the operator's typed word. The list and the script are in
   `texts/louie.se/seo/` (`delete-on-static5-2026-12-24.*`, `delete_stale.sh`).
 - Backups in `/code/misc/blog/backups/`: `www2-20261224-before-seo.tgz` (the whole site, 1.1 GB; ask the operator about deleting
@@ -87,10 +87,10 @@ Old owner stops: 2026-12-25 (blog). New owner confirmed: 2026-12-25 (louie-site)
 
 ## 5. Page speed
 
-`node /code/misc/blog/texts/louie.se/seo/speed.js [--runs N] [path ...]`, about 75 s for 5 pages. 9 tests in `speed.test.js`, first
-result in `speed/speed-2026-12-24.json`. The full qa routines have not been run on it. Google's PageSpeed Insights API is not to be used
-(operator 2026-12-24: "No, measure it here (Recommended)"). Take `speed.js`, `speed.test.js`, `speed/` and `check_redirects.py`
-into this repo when you confirm; blog then removes its copies.
+`node tools/speed.js [--runs N] [path ...]`, about 75 s for 5 pages. 14 tests in `tools/speed.test.js`,
+results in `tools/speed/`. Reviewed 2026-12-25 (`__doc/code_reviews/20261225-1100_speed-and-redirect-checks.md`). Google's PageSpeed Insights API is not to be used
+(operator 2026-12-24: "No, measure it here (Recommended)"). blog's old copies are
+faulty and set aside.
 
 | Page | Measured 2026-12-24 | Google's limit |
 |---|---|---|

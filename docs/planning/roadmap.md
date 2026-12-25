@@ -2,7 +2,7 @@
 
 ## Current position
 **Active sprint:** [Sprint 06](./sprints/sprint-06.md) — in progress.
-**Current ticket:** —
+**Current ticket:** T-01 (`in-progress` — Remove two old comment lines from the crontab)
 **Last completed:** Sprint 05 T-03 (commit `24ed87e`).
 
 ## Sprints

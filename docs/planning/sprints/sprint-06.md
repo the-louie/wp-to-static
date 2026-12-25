@@ -1,6 +1,6 @@
 # Sprint 06 — Clear every row that didn't really have to wait
 
-**Status:** in progress (opened 2026-12-25)
+**Status:** done (opened and closed 2026-12-25)
 **Current ticket:** —
 **Last completed:** T-04 (`done` — commit `8b25426`)
 **Budget:** 2.5h estimated (band 20–40h; the two other rows wait for a date)
@@ -23,3 +23,10 @@ the board.
 ## Scope changes
 
 ## Retro
+Shipped: two comment lines gone from the crontab (T-01), the report path corrected in the old theme repository (T-02), the old
+folder `/wp-content/` stays, with the reasons in `_server/README.md` (T-03), one question about the backups on the board (T-04).
+
+Demo reached: `rowcheck.py free louie-site` lists nothing; question 232 is on the board.
+qa: no code changed. Estimated 2.5 h, 4 of 4 tickets closed. Open backlog rows 7 before, 3 after (B-030 new).
+Lesson: five of seven rows were marked as waiting although work in them could be done, as I took "after the date" for a block
+→ already covered by review 5 in `backlog-refinement` and by PM's `rowcheck.py`; the rows now use its form. No new rule.

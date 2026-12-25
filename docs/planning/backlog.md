@@ -1,6 +1,6 @@
 # Backlog
 
-Next ID: **B-028**
+Next ID: **B-029**
 
 Open rows only, priority order, everything not in the active sprint. IDs are issued once and never reused.
 Finished and dropped rows: [backlog-done.md](./backlog-done.md). Each blocked row says what it waits for.
@@ -27,3 +27,6 @@ for a date.
       `backlog.md` line 3 and `docs/planning/roadmap.md` line 9 there: the report is now in `/srv/share/blog/reports/`.
 - [ ] **B-026 · Ask whether today's theme backups on docker4 may be deleted** · 0.5h · prio P3 · src: Sprint 04 · waits for: 2027-01-08
       `/docker/louie-se/theme-backups/20261225-*`, 6 folders, all the same as versions in the theme's git. Ask with B-015.
+- [ ] **B-028 · Decide what to do with the old folder `/wp-content/` on the live site** · 1h · prio P3 · src: Sprint 05 T-03 · waits for: 2027-01-07
+      nginx on static5 serves `www2/wp-content/` directly, with files from before the paths were renamed. `_server/louie-legacy-paths.conf`, which would
+      point those addresses at `content/`, is not in the configuration. Compare the folders, then ask hosting (configuration) and the operator (deletion), with B-015.

@@ -1,5 +1,6 @@
 # Backlog — done log (what was done, newest first)
 
+- 2026-12-25 · Deleted the used-up script `autopublish/guard_lou22.py`; no cron line or code used it and its three posts were live. It stays in the git history (189a7d1). · decided by: operator, typed: "question 156 yes delete the lou-22 guard script" · (was part of B-019)
 - 2026-12-25 · Replaced the outdated guard_lou22 section in the autopublish README with a table of the four other jobs, as they are in the crontab. · evidence: `autopublish/README.md` · (was B-018 "Correct the outdated part of autopublish/README.md")
 - 2026-12-25 · Copied `speed.js`, its tests and first result, and `check_redirects.py` from blog into `tools/`; tests went from 9 to 22 and the redirect check gave 0 wrong of 173 from here. · evidence: `tools/`, `__doc/code_reviews/20261225-1030_speed-and-redirect-checks-tests.md` · (was B-017 "Take the speed and redirect checks into this repo")
 - 2026-12-25 · Took over automatic publishing, the site builder, the theme, redirects and page speed from blog; both sessions wrote the date in the handover. No job or cron line was changed. · evidence: `docs/handover/blog.md` sections 1 to 5 · differs: crosslink_mestalk.py stays with blog until its cron line is removed after 2026-12-29 · (was B-016 "Confirm the takeover from blog")

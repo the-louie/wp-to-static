@@ -37,6 +37,6 @@ the dev WordPress and the code. The font comes first: it is what makes the pages
 - [ ] **B-021 · Remove four old backup files from the theme folder on docker4** · 0.5h · prio P3 · src: hosting 2026-12-25, Sprint 03 T-01 · waits for: question 165 (typed)
       `functions.php.bak-20261124-seo` and `header.php.bak-20261124-seo`, `-20261214-plausible`, `-20261224-seo` in
       `/docker/louie-se/html/wp-content/themes/louie-theme`. All 60 files in git are the same there (sha256, 2026-12-25).
-- [ ] **B-019 · Remove the two old comment lines in the crontab, and `guard_lou22.py`** · 0.5h · prio P3 · needs: B-016 · src: handover blog, section 1 · waits for: 2026-12-29 15:49 post live (crontab), question 156 (typed; the script)
+- [ ] **B-019 · Remove the two old comment lines in the crontab** · 0.5h · prio P3 · needs: B-016 · src: handover blog, section 1 · waits for: 2026-12-29 15:49 post live
       The lines "daily guard: hold mccontrol" and "hold the auto-scope" have no job left. Read the whole crontab, make one exact edit,
-      compare afterwards. With the script goes its section in `autopublish/README.md`.
+      compare afterwards.

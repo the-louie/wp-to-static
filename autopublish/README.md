@@ -62,5 +62,3 @@ All are lines in the same user crontab.
 | `prepub_guard.py` | 07:00 every day | sets a post back to draft when it is due within 48 h and still listed in `prepub-checks.json`; reminds PM 7 days before. blog keeps the list | when the list is `{}` |
 | `crosslink_mestalk.py` | 2026-12-29, 00:20 to 06:20 | links the English MeSTalk post to the Swedish one | blog removes it after that day |
 | `rig_nextlinks.py` | 2027-08-28, 09-11 and 09-25, 09:20 to 12:20 | adds "next part" links in the Atari rig series | after 2027-09-25 |
-
-`guard_lou22.py` has no cron line any more. It checked that lou-22 was released before its posts went out in December 2026.

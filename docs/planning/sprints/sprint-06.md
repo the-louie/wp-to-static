@@ -1,8 +1,8 @@
 # Sprint 06 — Clear every row that didn't really have to wait
 
 **Status:** in progress (opened 2026-12-25)
-**Current ticket:** T-03 (`in-progress` — Decide what to do with the old folder `/wp-content/` on the live site)
-**Last completed:** T-02 (`done` — commit `59eedb7` in louie.se-2022-theme)
+**Current ticket:** T-04 (`todo` — Ask whether the site backup and the theme backups may be deleted)
+**Last completed:** T-03 (`done` — commit `64ed1f3`)
 **Budget:** 2.5h estimated (band 20–40h; the two other rows wait for a date)
 
 ## Goal
@@ -17,7 +17,7 @@ the board.
 | --- | --- | --- | --- | --- | --- | --- |
 | T-01 | Remove two old comment lines from the crontab | 0.5 | — | B-019 | done | Live 2026-12-25 22:30: 67 → 65 lines, checksum of the job lines the same before and after. Approval: the lines say themselves "remove once mccontrol is live" and "remove after 12-20". Way back: `crontab /home/claude/crontab-backup-20261225-before-comments.txt`, only while nobody else has changed the crontab; otherwise add the two lines by hand. Watch: autopublish at its next runs. Was: "daily guard: hold mccontrol" and "hold the auto-scope". Posts 944, 1088, 1077 and 1078 are live. Backup first; done when a compare shows exactly these two lines gone. |
 | T-02 | Correct the path of the SEO report in the old theme repository | 0.5 | — | B-024 | done | Landed in louie.se-2022-theme 59eedb7, 2 lines. Was: `backlog.md` line 3 and `docs/planning/roadmap.md` line 9 in `louie.se-2022-theme`: `/srv/share/blog/reports/`. Commit only those two lines; four other files or changes there aren't ours. |
-| T-03 | Decide what to do with the old folder `/wp-content/` on the live site | 1 | — | B-028 | in-progress | Decided: leave it, no change on the server. Reasons and numbers in `_server/README.md`; 305 tests pass. Was: Compare it with `/content/`, count the requests, write the proposal, correct `_server/README.md`. No change on the server. |
+| T-03 | Decide what to do with the old folder `/wp-content/` on the live site | 1 | — | B-028 | done | Decided: leave it, no change on the server. Reasons and numbers in `_server/README.md`; 305 tests pass. Was: Compare it with `/content/`, count the requests, write the proposal, correct `_server/README.md`. No change on the server. |
 | T-04 | Ask whether the site backup and the theme backups may be deleted | 0.5 | T-03 | B-015, B-026 | todo | One typed question with what each holds and its size. The deletion becomes a row that waits for the answer. |
 
 ## Scope changes

@@ -18,5 +18,9 @@
   "1237": {
     "post": "Cloudflare/Googlebot",
     "open": "check that the menu names still match Cloudflare's dashboard"
+  },
+  "1314": {
+    "post": "AppDaemon examples",
+    "open": "ask hass by 2028-04-15 to test the five examples again: AppDaemon version, line counts (text and picture), the set_state paragraph"
   }
 }

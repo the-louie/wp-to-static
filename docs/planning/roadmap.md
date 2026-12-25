@@ -2,7 +2,7 @@
 
 ## Current position
 **Active sprint:** [Sprint 06](./sprints/sprint-06.md) — in progress.
-**Current ticket:** T-03 (`todo` — Decide what to do with the old folder `/wp-content/` on the live site)
+**Current ticket:** T-03 (`in-progress` — Decide what to do with the old folder `/wp-content/` on the live site)
 **Last completed:** T-02 (`done` — commit `59eedb7` in louie.se-2022-theme)
 
 ## Sprints

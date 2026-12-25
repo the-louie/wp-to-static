@@ -27,9 +27,10 @@ async function pictures(browser, base, page, screen) {
     const kb = new Map();
     tab.on('response', async (r) => {
       if (r.request().resourceType() !== 'image' || !r.ok()) return;
-      try { kb.set(r.url(), (await r.buffer()).length / 1024); } catch { /* the tab closed first; counted as 0 kB */ }
+      const asked = (r.request().redirectChain()[0] ?? r.request()).url(); // the address in the page, also after a redirect
+      try { kb.set(asked, (await r.buffer()).length / 1024); } catch { /* the tab closed first; counted as 0 kB */ }
     });
-    const res = await tab.goto(base + page, { waitUntil: 'load', timeout: 60000 });
+    const res = await tab.goto(new URL(page, base).href, { waitUntil: 'load', timeout: 60000 });
     if (!res || !res.ok()) throw new Error(`${page}: status ${res && res.status()}`);
     await tab.evaluate(async () => {
       // Scroll like a reader. Setting loading="eager" instead would switch off sizes="auto", and the browser picks other files.
@@ -43,7 +44,7 @@ async function pictures(browser, base, page, screen) {
     // naturalWidth of a picture with srcset is not the width of the file, so the file is read again on its own.
     const found = await tab.evaluate(() => Promise.all([...document.images].filter((i) => i.currentSrc).map(async (i) => ({
       src: i.currentSrc,
-      loaded: await new Promise((done) => { const f = new Image(); f.onload = () => done(f.naturalWidth); f.onerror = () => done(0); f.src = i.currentSrc; }),
+      loaded: await new Promise((done) => { const f = new Image(); f.onload = () => done(f.naturalWidth); f.onerror = () => done(0); setTimeout(() => done(0), 15000); f.src = i.currentSrc; }),
       shown: Math.round(i.getBoundingClientRect().width),
       srcset: i.hasAttribute('srcset'), sized: i.hasAttribute('width') && i.hasAttribute('height'),
     }))));
@@ -72,21 +73,27 @@ async function main(argv, { base = 'https://louie.se' } = {}) {
   const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--disable-dev-shm-usage'] });
   const jobs = pages.flatMap((p) => Object.keys(SCREENS).map((s) => [p, s]));
   const all = [];
+  const failed = [];
   try {
     await Promise.all(Array.from({ length: PARALLEL }, async () => {
-      while (jobs.length) all.push(...await pictures(browser, base, ...jobs.shift()));
+      while (jobs.length) {
+        const job = jobs.shift();
+        try { all.push(...await pictures(browser, base, ...job)); } catch (e) { failed.push(`${job.join(' ')}: ${e.message}`); }
+      }
     }));
   } finally {
     await browser.close();
   }
-  return { pages: pages.length, all, large: all.filter(tooLarge).sort((a, b) => b.kb - a.kb) };
+  return { pages: pages.length, failed, all, large: all.filter(tooLarge).sort((a, b) => b.kb - a.kb) };
 }
 
 module.exports = { main, tooLarge };
 if (require.main === module) {
-  main(process.argv.slice(2)).then(({ pages, all, large }) => {
+  main(process.argv.slice(2)).then(({ pages, failed, all, large }) => {
     for (const p of large) console.log(`${p.kb} kB, ${p.loaded} px loaded, ${p.shown} px shown x${p.dpr}, ${p.srcset ? 'srcset' : 'no srcset'} | ${p.screen} ${p.page} | ${p.src}`);
     const unique = new Set(all.map((p) => p.src));
     console.log(`${pages} pages, ${unique.size} picture files, ${new Set(large.map((p) => p.src)).size} too large`);
+    for (const f of failed) console.error(`not measured: ${f}`);
+    if (failed.length) process.exitCode = 1;
   }).catch((e) => { console.error(e.message); process.exit(1); });
 }

@@ -22,6 +22,7 @@ const srcset = 'srcset="/w1500.svg 1500w, /w700.svg 700w" src="/w1500.svg" width
 
 async function withSite(html, fn, maps = '<loc>https://louie.se/post/</loc>') {
   const server = http.createServer((req, res) => {
+    if (req.url === '/moved.svg') { res.writeHead(302, { Location: '/w1500.svg' }); res.end(); return; }
     const w = req.url.match(/^\/w(\d+)\.svg$/);
     if (w) { res.setHeader('Content-Type', 'image/svg+xml'); res.end(svg(Number(w[1]))); return; }
     const body = req.url.startsWith('/sitemap-') ? maps : { '/': '<p>Hi</p>', '/post/': html }[req.url];
@@ -50,14 +51,21 @@ test('a late picture with sizes="auto" is loaded by scrolling and gets the right
   },
 ));
 test('without paths every page in the sitemaps is read, once', () => withSite('<p>No pictures</p>', async (base) => {
-  assert.deepEqual(await main([], { base }), { pages: 2, all: [], large: [] });
+  assert.deepEqual(await main([], { base }), { pages: 2, failed: [], all: [], large: [] });
 }));
-test('a missing page or sitemap is an error', () => withSite('x', async (base) => {
-  await assert.rejects(main(['/gone/'], { base }), /\/gone\/: status 404/);
+test('a missing page is reported, and the others are still measured', () => withSite(`<img ${srcset} sizes="1500px">`, async (base) => {
+  const r = await main(['/gone/', 'post/'], { base }); // a path without its first slash works too
+  assert.deepEqual(r.failed.sort(), ['/gone/ computer: /gone/: status 404', '/gone/ phone: /gone/: status 404']);
+  assert.deepEqual(names(r.large, 'computer'), ['w1500.svg 1500']);
+}));
+test('a redirected picture keeps its weight', () => withSite('<img src="/moved.svg" style="width:300px">', async (base) => {
+  assert.equal((await main(['/post/'], { base })).large[0].kb, 150);
+}));
+test('a missing sitemap is an error', () => withSite('x', async (base) => {
   await assert.rejects(main([], { base: `${base}/nowhere` }), /sitemap-.*status 404/);
 }));
-test('the command prints one line and ends with exit code 1 on an error', () => {
-  const r = spawnSync(process.execPath, [path.join(__dirname, 'pictures.js'), 'not-a-path'], { encoding: 'utf8' });
+test('the command names what was not measured and ends with exit code 1', () => {
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'pictures.js'), 'http://127.0.0.1:1/'], { encoding: 'utf8' });
   assert.equal(r.status, 1);
-  assert.equal(r.stderr.trim().split('\n').length, 1);
+  assert.equal(r.stderr.match(/^not measured: /gm).length, 2, 'once per screen');
 });

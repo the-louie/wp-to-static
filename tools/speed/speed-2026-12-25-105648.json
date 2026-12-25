@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-25T09:48:59.684Z",
+ "measured": "2026-12-25T09:56:48.808Z",
  "runs": 2,
  "profiles": {
   "phone": {
@@ -30,17 +30,17 @@
   {
    "page": "/",
    "profile": "phone",
-   "ttfb": 162,
-   "fcp": 682,
-   "lcp": 2024,
+   "ttfb": 165,
+   "fcp": 704,
+   "lcp": 704,
    "cls": 0.018,
-   "tbt": 34,
-   "load": 2526,
+   "tbt": 41,
+   "load": 2546,
    "kb": 391,
    "requests": 17,
    "lcpRange": [
-    2020,
-    2028
+    692,
+    716
    ],
    "el": "P Here I have collected some of my favourite projects that I’v",
    "biggest": [
@@ -55,19 +55,19 @@
   {
    "page": "/",
    "profile": "computer",
-   "ttfb": 53,
-   "fcp": 234,
-   "lcp": 234,
+   "ttfb": 57,
+   "fcp": 250,
+   "lcp": 782,
    "cls": 0.035,
    "tbt": 0,
-   "load": 668,
+   "load": 671,
    "kb": 574,
    "requests": 20,
    "lcpRange": [
-    232,
-    236
+    756,
+    808
    ],
-   "el": "H1 The Louie",
+   "el": "IMG https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
    "biggest": [
     "105 kB Image https://louie.se/content/uploads/2026/11/og-paperboard-720x378.png",
     "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
@@ -80,12 +80,12 @@
   {
    "page": "/category/projects/",
    "profile": "phone",
-   "ttfb": 162,
-   "fcp": 2706,
+   "ttfb": 164,
+   "fcp": 2752,
    "lcp": 0,
    "cls": 0.007,
-   "tbt": 16,
-   "load": 2548,
+   "tbt": 19,
+   "load": 2556,
    "kb": 418,
    "requests": 17,
    "lcpRange": [
@@ -107,17 +107,17 @@
   {
    "page": "/category/projects/",
    "profile": "computer",
-   "ttfb": 54,
-   "fcp": 676,
-   "lcp": 676,
+   "ttfb": 55,
+   "fcp": 666,
+   "lcp": 666,
    "cls": 0,
    "tbt": 0,
-   "load": 593,
+   "load": 600,
    "kb": 581,
    "requests": 20,
    "lcpRange": [
-    668,
-    684
+    652,
+    680
    ],
    "el": "A Who am I?",
    "biggest": [
@@ -132,17 +132,17 @@
   {
    "page": "/projects/stafett/",
    "profile": "phone",
-   "ttfb": 161,
-   "fcp": 680,
-   "lcp": 2022,
+   "ttfb": 160,
+   "fcp": 688,
+   "lcp": 688,
    "cls": 0,
    "tbt": 3,
-   "load": 2181,
+   "load": 2189,
    "kb": 348,
    "requests": 15,
    "lcpRange": [
-    2020,
-    2024
+    684,
+    692
    ],
    "el": "P A guy from the Makerspace has been asking me about MeshCore ",
    "biggest": [
@@ -157,17 +157,17 @@
   {
    "page": "/projects/stafett/",
    "profile": "computer",
-   "ttfb": 52,
-   "fcp": 216,
-   "lcp": 432,
+   "ttfb": 51,
+   "fcp": 230,
+   "lcp": 230,
    "cls": 0,
    "tbt": 0,
-   "load": 413,
+   "load": 412,
    "kb": 348,
    "requests": 15,
    "lcpRange": [
-    420,
-    444
+    224,
+    236
    ],
    "el": "P A guy from the Makerspace has been asking me about MeshCore ",
    "biggest": [
@@ -182,17 +182,17 @@
   {
    "page": "/projects/lou22-overview/",
    "profile": "phone",
-   "ttfb": 159,
-   "fcp": 676,
-   "lcp": 1932,
-   "cls": 0,
+   "ttfb": 160,
+   "fcp": 686,
+   "lcp": 686,
+   "cls": 0.001,
    "tbt": 0,
-   "load": 1917,
+   "load": 1937,
    "kb": 278,
    "requests": 14,
    "lcpRange": [
-    1916,
-    1948
+    684,
+    688
    ],
    "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
    "biggest": [
@@ -207,17 +207,17 @@
   {
    "page": "/projects/lou22-overview/",
    "profile": "computer",
-   "ttfb": 51,
-   "fcp": 238,
-   "lcp": 438,
+   "ttfb": 53,
+   "fcp": 246,
+   "lcp": 246,
    "cls": 0,
    "tbt": 0,
-   "load": 410,
+   "load": 423,
    "kb": 278,
    "requests": 14,
    "lcpRange": [
-    436,
-    440
+    244,
+    248
    ],
    "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
    "biggest": [
@@ -233,16 +233,16 @@
    "page": "/projects/kobo-weather/",
    "profile": "phone",
    "ttfb": 160,
-   "fcp": 1004,
-   "lcp": 2028,
+   "fcp": 936,
+   "lcp": 936,
    "cls": 0,
    "tbt": 0,
-   "load": 18662,
+   "load": 18675,
    "kb": 4012,
    "requests": 20,
    "lcpRange": [
-    2028,
-    2028
+    848,
+    1024
    ],
    "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
    "biggest": [
@@ -257,17 +257,17 @@
   {
    "page": "/projects/kobo-weather/",
    "profile": "computer",
-   "ttfb": 51,
-   "fcp": 234,
-   "lcp": 554,
+   "ttfb": 50,
+   "fcp": 286,
+   "lcp": 286,
    "cls": 0,
    "tbt": 0,
-   "load": 3006,
-   "kb": 3973,
+   "load": 2999,
+   "kb": 3972,
    "requests": 20,
    "lcpRange": [
-    548,
-    560
+    268,
+    304
    ],
    "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
    "biggest": [

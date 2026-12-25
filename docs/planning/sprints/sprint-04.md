@@ -1,7 +1,7 @@
 # Sprint 04 — louie.se shows its content fast and stands still while loading
 
-**Status:** in progress (opened 2026-12-25)
-**Current ticket:** — (closing qa)
+**Status:** done (opened and closed 2026-12-25)
+**Current ticket:** —
 **Last completed:** T-03 (`done`)
 **Budget:** 7h estimated (band 20–40h; every other row waits for a date)
 
@@ -23,6 +23,15 @@ much larger than it is shown.
 | T-03 | Check that the pictures in all posts are scaled right and not too large | 4 | T-02 | B-022 | done | Live 2026-12-25 10:41, theme 92c4b5c and 0441ce3, checked with speed.js: /projects/lou22-overview/ on a phone 0.261 → 0.001, all five pages at most 0.035. Two causes: the menu was two rows until uikit had run, and the lines broke anew when PT Sans arrived from Google. Looked the same at 390 and 1440 px before and after. ai-design-tells: nothing added; the fade-in (sign 33) was there before, question 173. Way back: `theme-backups/20261225-body-font/style.css` (git 92c4b5c). For every published page: shown size on phone and computer against the size and kB loaded. Fix what the build or theme decides (srcset, sizes, lazy loading, format); pictures that must be replaced in a post go to blog as a list. Done when no post loads a picture much larger than it is shown, or the exceptions are listed with the reason. |
 
 ## Scope changes
-(none)
+- 2026-12-25: PT Sans is shown with `display=swap` (theme cfdde16), found by the closing qa; same go, same goal.
 
 ## Retro
+Shipped, live since 2026-12-25 10:56 (`tools/speed/speed-2026-12-25-105648.json`):
+- T-01: main content on a phone 2.0 → 0.7 s on the front page and posts, on a computer 3.6 → 0.8 s (front page), 3.5 → 0.7 s (category).
+- T-02: layout shift at most 0.035 on all five pages, 0.261 before.
+- T-03: too large picture files 187 → 94.
+
+Not reached: the category page on a phone shows its first text after 2.75 s (question 173, B-023); 94 pictures (question 174, B-025).
+qa: `__doc/code_reviews/20261225-1100_theme-and-picture-check.md`, 10 findings, 7 fixed, 3 accepted.
+Lesson: the first picture scan changed the page it measured (it switched off lazy loading) and gave wrong findings → comment and test in `tools/pictures.*`.
+Estimated 7 h, 3 of 3 tickets closed. Open backlog rows 5 before, 8 after: two follow-ups that wait for answers, and one backup clean-up.

@@ -1,6 +1,6 @@
 # Backlog
 
-Next ID: **B-026**
+Next ID: **B-027**
 
 Open rows only, priority order, everything not in the active sprint. IDs are issued once and never reused.
 Finished and dropped rows: [backlog-done.md](./backlog-done.md). Each blocked row says what it waits for.
@@ -33,3 +33,5 @@ Every row below waits for a date.
       compare afterwards.
 - [ ] **B-024 · Correct the path of the SEO report in the old theme repository** · 0.5h · prio P3 · src: blog 2026-12-25 · waits for: next time we work in louie.se-2022-theme (it has uncommitted changes that aren't ours)
       `backlog.md` line 3 and `docs/planning/roadmap.md` line 9 there: the report is now in `/srv/share/blog/reports/`.
+- [ ] **B-026 · Ask whether today's theme backups on docker4 may be deleted** · 0.5h · prio P3 · src: Sprint 04 · waits for: 2027-01-08
+      `/docker/louie-se/theme-backups/20261225-*`, 5 folders, all the same as versions in the theme's git. Ask with B-015.

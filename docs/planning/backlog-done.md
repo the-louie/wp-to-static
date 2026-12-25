@@ -1,5 +1,6 @@
 # Backlog — done log (what was done, newest first)
 
+- 2026-12-25 · Deleted four old backup files from the theme folder on docker4 (`functions.php.bak-20261124-seo`, `header.php.bak-20261124-seo`, `-20261214-plausible`, `-20261224-seo`), after checking that each was identical to a version in the theme's git (0b6ff8a, 0b6ff8a, f24f292, e7c5783). · decided by: operator, typed: "question 165 yes delete the old backup files" · (was B-021 "Remove four old backup files from the theme folder on docker4")
 - 2026-12-25 · Deleted the used-up script `autopublish/guard_lou22.py`; no cron line or code used it and its three posts were live. It stays in the git history (189a7d1). · decided by: operator, typed: "question 156 yes delete the lou-22 guard script" · (was part of B-019)
 - 2026-12-25 · Replaced the outdated guard_lou22 section in the autopublish README with a table of the four other jobs, as they are in the crontab. · evidence: `autopublish/README.md` · (was B-018 "Correct the outdated part of autopublish/README.md")
 - 2026-12-25 · Copied `speed.js`, its tests and first result, and `check_redirects.py` from blog into `tools/`; tests went from 9 to 22 and the redirect check gave 0 wrong of 173 from here. · evidence: `tools/`, `__doc/code_reviews/20261225-1030_speed-and-redirect-checks-tests.md` · (was B-017 "Take the speed and redirect checks into this repo")

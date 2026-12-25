@@ -2,8 +2,8 @@
 
 ## Current position
 **Active sprint:** [Sprint 04](./sprints/sprint-04.md) — in progress.
-**Current ticket:** Sprint 04 T-03 (`in-progress` — Check the pictures in all posts).
-**Last completed:** Sprint 04 T-02 (theme 0441ce3).
+**Current ticket:** — (Sprint 04 closing qa).
+**Last completed:** Sprint 04 T-03.
 
 ## Sprints
 | Sprint | Goal | Status |

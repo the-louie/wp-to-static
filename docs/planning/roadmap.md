@@ -2,8 +2,8 @@
 
 ## Current position
 **Active sprint:** [Sprint 03](./sprints/sprint-03.md) — in progress.
-**Current ticket:** Sprint 03 T-03 (`in-progress` — Correct the outdated part of autopublish/README.md).
-**Last completed:** Sprint 03 T-02 (commit `cc155a9`).
+**Current ticket:** — (Sprint 03 closing qa).
+**Last completed:** Sprint 03 T-03 (commit `e1b0eef`).
 
 ## Sprints
 | Sprint | Goal | Status |

@@ -2,8 +2,8 @@
 
 ## Current position
 **Active sprint:** [Sprint 06](./sprints/sprint-06.md) — in progress.
-**Current ticket:** T-01 (`in-progress` — Remove two old comment lines from the crontab)
-**Last completed:** Sprint 05 T-03 (commit `24ed87e`).
+**Current ticket:** T-02 (`todo` — Correct the path of the SEO report in the old theme repository)
+**Last completed:** T-01 (`done` — commit `abcf208`)
 
 ## Sprints
 | Sprint | Goal | Status |

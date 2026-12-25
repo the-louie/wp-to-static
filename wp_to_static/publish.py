@@ -1,9 +1,6 @@
 """Upload the finished tree.
 
-NOTE: uploading is done manually, over ssh as a different user with its own
-keys. This module has therefore never been run successfully and is not part of
-the normal flow -- `--upload` is opt-in and off by default. Treat it as
-unverified until someone runs it with `--dry-run` and reads the file list.
+`--upload` is opt-in; mkstatic.sh and autopublish pass it.
 """
 
 from __future__ import annotations

@@ -135,14 +135,7 @@ def test_a_cleaned_file_gets_a_new_time_once_so_that_it_is_uploaded(tree):
             os.utime(p, (1_000_000, 1_000_000))
         stats = clean_tree(tree)
         assert (stats.files, stats.cleaned, stats.left) == (2, 1, [])
-        assert (path.stat().st_mtime, other.stat().st_mtime) == (1_000_001, 1_000_000)
-
-
-def hidden_position() -> bytes:
-    """XMP that is compressed in a PNG: found by the check, but out of reach for overwriting in place."""
-    info = PngImagePlugin.PngInfo()
-    info.add_itxt("XML:com.adobe.xmp", XMP_ELEMENTS.decode(), zip=True)
-    return file("PNG", pnginfo=info)
+        assert (path.stat().st_mtime, other.stat().st_mtime) == (1_000_000 + positions.VERSION, 1_000_000)
 
 
 def test_a_position_that_cannot_be_removed_stops_the_upload(tree, capsys, monkeypatch):
@@ -151,10 +144,11 @@ def test_a_position_that_cannot_be_removed_stops_the_upload(tree, capsys, monkey
     from wp_to_static.__main__ import build
 
     monkeypatch.setattr(publish, "upload", lambda *a, **k: pytest.fail("uploaded"))
-    (tree.site_dir / "content/a.png").write_bytes(hidden_position())
+    # XMP in a GIF: found by the check, but not among the forms that `clean` handles.
+    (tree.site_dir / "content/a.gif").write_bytes(file("GIF") + XMP_ATTRIBUTES)
     assert build(tree, {"positions", "upload"}, make_args()) == 1
     out = capsys.readouterr()
-    assert "content/a.png (XMP)" in out.out + out.err
+    assert "content/a.gif (XMP)" in out.out + out.err
 
 
 def test_the_build_removes_positions(tree, capsys):
@@ -168,3 +162,138 @@ def test_the_build_removes_positions(tree, capsys):
     assert position_in(path) is None
     assert "removed from 1 of 1" in capsys.readouterr().out
     assert STAGES.index("pictures") < STAGES.index("positions") < STAGES.index("upload")
+
+
+# --- Forms that the first version missed ------------------------------------
+
+
+def odd_exif(pointer_kind: int = 4, field_tag: int = 2, field_kind: int = 5, address: int = 80, chained: bool = False) -> bytes:
+    """An EXIF block written by hand: a rotation, a GPS list with one value, 12.34, and room behind it."""
+    def entry(tag, kind, count, value):
+        return struct.pack("<HHI", tag, kind, count) + (struct.pack("<HH", value, 0) if kind == 3 else struct.pack("<I", value))
+
+    main = [entry(0x0112, 3, 1, 6)]
+    gps = entry(0x8825, pointer_kind, 1, 60)
+    if chained:  # the GPS list hangs on the second list, the thumbnail's
+        head = struct.pack("<H", 1) + main[0] + struct.pack("<I", 28) + bytes(2) + struct.pack("<H", 1) + gps + bytes(4)
+    else:
+        head = struct.pack("<H", 2) + main[0] + gps + bytes(4)
+    block = (b"II*\0\x08\0\0\0" + head).ljust(60, b"\0")
+    block += struct.pack("<H", 1) + entry(field_tag, field_kind, 1, address)
+    return block.ljust(80, b"\0") + struct.pack("<II", 1234, 100) + bytes(12)
+
+
+def with_block(payload: bytes, second: bool = False) -> bytes:
+    plain = file("JPEG")
+    block = b"\xff\xe1" + struct.pack(">H", len(payload) + 2) + payload
+    return (plain if second else b"") + plain[:2] + block + plain[2:]
+
+
+@pytest.mark.parametrize("second", [False, True])
+@pytest.mark.parametrize("odd", [
+    {}, {"pointer_kind": 3}, {"field_kind": 0}, {"field_tag": 0x99}, {"field_kind": 77}, {"chained": True}, {"address": 0xFFFFFF},
+])
+def test_an_odd_exif_block_loses_its_position_and_keeps_its_rotation(place, odd, second):
+    original = with_block(b"Exif\0\0" + odd_exif(**odd), second)
+    assert position_in(place(original)) == "EXIF"
+    cleaned = clean(original)
+    assert position_in(place(cleaned)) is None
+    assert len(cleaned) == len(original) and same_picture(original, cleaned)
+    at = cleaned.index(b"\xff\xd8\xff", 2) if second else 0
+    assert Image.open(io.BytesIO(cleaned[at:])).getexif()[0x0112] == 6
+
+
+def test_an_exif_list_that_stays_filled_is_replaced_by_the_rotation_alone(place, monkeypatch):
+    """The last resort, for blocks that the careful way does not manage."""
+    real, answers = positions._Exif.has_position, iter([True])
+    monkeypatch.setattr(positions._Exif, "has_position", lambda self: next(answers, None) or real(self))
+    cleaned = clean(with_block(b"Exif\0\0" + odd_exif()))
+    left = Image.open(io.BytesIO(cleaned)).getexif()
+    assert dict(left) == {0x0112: 6}
+
+
+def test_a_wrong_address_never_leads_into_the_picture():
+    """The first version overwrote 4,096 bytes of picture for this."""
+    payload = b"Exif\0\0" + odd_exif(address=900, field_kind=2)
+    original = with_block(payload)
+    cleaned = clean(original)
+    assert same_picture(original, cleaned)
+    assert original[6 + len(payload) :] == cleaned[6 + len(payload) :]
+
+
+@pytest.mark.parametrize("packet", [
+    XMP_ATTRIBUTES.decode().encode("utf-16-le"),
+    XMP_ATTRIBUTES.decode().encode("utf-16-be"),
+    b'<rdf:Description geo:lat="12.3456" geo:long="98.7654"/>',
+    b'<exif:GPSLatitude rdf:value="12,34.5N"/>',
+    b'{"exif:GPSLatitude": "12,34.5N"}',
+    b"<exif:GPSLatitude>12,34.5N",
+])
+def test_other_ways_to_write_a_position_in_xmp(place, packet):
+    original = with_block(b"http://ns.adobe.com/xap/1.0/\0" + packet)
+    assert position_in(place(original)) == "XMP"
+    cleaned = clean(original)
+    assert position_in(place(cleaned)) is None
+    assert len(cleaned) == len(original) and same_picture(original, cleaned)
+
+
+@pytest.mark.parametrize("packet", [b"<exif:GPSLatitude/>", b'<a exif:GPSLatitudeRef="N" tiff:Orientation="6"/>', b"<exif:GPSLatitude></exif:GPSLatitude>"])
+def test_an_empty_position_is_no_alarm(place, packet):
+    assert position_in(place(with_block(b"http://ns.adobe.com/xap/1.0/\0" + packet))) is None
+
+
+def png_text(name: str, key: str, value: str) -> bytes:
+    info = PngImagePlugin.PngInfo()
+    if name == "iTXt":
+        info.add_itxt(key, value, zip=True)
+    else:
+        info.add_text(key, value, zip=name == "zTXt")
+    return file("PNG", pnginfo=info)
+
+
+@pytest.mark.parametrize("name, key, value", [
+    ("iTXt", "XML:com.adobe.xmp", XMP_ELEMENTS.decode()),
+    ("zTXt", "Raw profile type xmp", "\nxmp\n 99\n" + XMP_ELEMENTS.hex()),
+    ("zTXt", "Raw profile type APP1", "\nexif\n 99\n" + (b"Exif\0\0" + odd_exif()).hex()),
+    ("tEXt", "exif:GPSLatitude", "12/1, 34/1, 56/1"),
+    ("tEXt", "note", "x" * 70_000 + XMP_ELEMENTS.decode()),
+])
+def test_a_position_in_the_text_of_a_png(place, name, key, value):
+    original = png_text(name, key, value)
+    assert position_in(place(original, "a.png")) in ("XMP", "text in the PNG")
+    cleaned = clean(original)
+    assert position_in(place(cleaned, "a.png")) is None
+    assert len(cleaned) == len(original) and same_picture(original, cleaned)
+    Image.open(io.BytesIO(cleaned)).verify()
+
+
+def test_other_text_and_what_lies_behind_a_png_are_left_alone():
+    original = png_text("zTXt", "Comment", "a photo of a bridge " * 20) + os.urandom(300)
+    assert clean(original) == original
+
+
+@pytest.mark.parametrize("atom", [
+    b"loci" + bytes(6) + b"home\0\1" + struct.pack(">iii", 98 << 16, 12 << 16, 0),
+    b"\xa9xyz\0\x0d\x15\xc7+12.34+098.76/",
+    b"\xa9xyz\0\x13\x15\xc7+1234.567+09876.543/",
+])
+def test_other_ways_to_write_a_position_in_a_video(place, atom):
+    original = b"\0\0\0\x18ftypmp42" + bytes(12) + struct.pack(">I", len(atom) + 4) + atom + b"mdat" + bytes(range(256))
+    assert position_in(place(original, "a.mp4")) == "video"
+    cleaned = clean(original)
+    assert position_in(place(cleaned, "a.mp4")) is None
+    assert len(cleaned) == len(original) and cleaned.endswith(b"mdat" + bytes(range(256)))
+
+
+def test_long_runs_of_letters_take_no_time():
+    from time import perf_counter
+
+    start = perf_counter()
+    clean(with_block(b"http://ns.adobe.com/xap/1.0/\0" + b"A" * 60_000))
+    assert perf_counter() - start < 1
+
+
+def test_a_file_that_cannot_be_checked_is_reported_by_name(tree, monkeypatch):
+    (tree.site_dir / "content/a.jpg").write_bytes(file("JPEG"))
+    monkeypatch.setattr(positions, "position_in", lambda _: 1 / 0)
+    assert clean_tree(tree).left[0].startswith("content/a.jpg (could not be checked: ZeroDivisionError")

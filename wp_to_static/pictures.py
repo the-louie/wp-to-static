@@ -40,7 +40,7 @@ RECIPE = f"2-q{QUALITY}"
 IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
 SRC_RE = re.compile(r'(\ssrc=")([^"]+)(")', re.I)
 SRCSET_RE = re.compile(r'(\ssrcset=")([^"]+)(")', re.I)
-CANDIDATE_RE = re.compile(r"(\S+)\s+(\d+)w")
+CANDIDATE_RE = re.compile(r"([^\s,]\S*)\s+(\d+)w")
 PICTURE_RE = re.compile(r"^/(?!/)[^?#]+\.(?:png|jpe?g)$", re.I)
 
 

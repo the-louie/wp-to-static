@@ -303,3 +303,11 @@ def test_a_phone_photo_with_a_second_picture_is_converted_without_its_position()
     copy = Image.open(io.BytesIO(encode(source, None)))
     assert copy.size == (400, 200)
     assert not dict(copy.getexif())
+
+
+def test_a_srcset_without_spaces_after_the_commas(site):
+    cfg, page, picture = site
+    picture("a.png", 1600), picture("b.png", 720)
+    path = page('<img src="/content/a.png" srcset="/content/a.png 1600w,/content/b.png 720w">')
+    convert_tree(cfg)
+    assert 'srcset="/content/a.png.webp 1600w, /content/b.png.webp 720w, ' in path.read_text()

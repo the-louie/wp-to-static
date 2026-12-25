@@ -2,8 +2,8 @@
 
 ## Current position
 **Active sprint:** [Sprint 03](./sprints/sprint-03.md) — in progress.
-**Current ticket:** Sprint 03 T-01 (`in-progress` — Confirm the takeover from blog).
-**Last completed:** Sprint 02 T-03 (honest `--no-minify`, commit `fef55c7`).
+**Current ticket:** Sprint 03 T-02 (`todo` — Take the speed and redirect checks into this repo).
+**Last completed:** Sprint 03 T-01 (takeover confirmed).
 
 ## Sprints
 | Sprint | Goal | Status |

@@ -38,7 +38,7 @@ Traps:
   style sheets and broke the build (vault: `ts-louie-se-build-wp72-sitemap-xsl.md`).
 - WordPress misses its own schedule on a quiet site. That is why the job publishes overdue posts itself.
 
-Old owner stops: ____. New owner confirmed: ____.
+Old owner stops: 2026-12-25 (blog), except crosslink_mestalk.py: blog until its line is removed after 2026-12-29. New owner confirmed: 2026-12-25 (louie-site).
 
 ## 2. Site builder (`mkstatic.sh`, `wp_to_static/`)
 
@@ -54,7 +54,7 @@ Traps:
 - In stock REST mode only linked pages were copied. Since 2026-12-14 `wpapi.py` also lists published pages.
 - `/tag/_featured/` is WordPress's internal front page tag and is kept out of the crawl, the sitemap and the feeds.
 
-Old owner stops: ____. New owner confirmed: ____.
+Old owner stops: 2026-12-25 (blog). New owner confirmed: 2026-12-25 (louie-site).
 
 ## 3. WordPress theme (`/code/misc/blog/wp-louie.se-2025`)
 
@@ -68,7 +68,7 @@ Old owner stops: ____. New owner confirmed: ____.
 - Backup of the style sheet from 2026-12-24: `/root/style.css.louie-theme.bak-20261224` on docker4, the same as git c73b440. The
   deletion is question 127 on the board, after 2027-01-07.
 
-Old owner stops: ____. New owner confirmed: ____.
+Old owner stops: 2026-12-25 (blog). New owner confirmed: 2026-12-25 (louie-site).
 
 ## 4. Redirects
 
@@ -80,7 +80,7 @@ Old owner stops: ____. New owner confirmed: ____.
 - Backups in `/code/misc/blog/backups/`: `www2-20261224-before-seo.tgz` (the whole site, 1.1 GB; ask the operator about deleting
   it after 2027-01-07) and `louie.se-bc-20261224.tgz` (also in `/mnt/hdd/backup/misc-blog/`; keep).
 
-Old owner stops: ____. New owner confirmed: ____.
+Old owner stops: 2026-12-25 (blog). New owner confirmed: 2026-12-25 (louie-site).
 
 ## 5. Page speed
 
@@ -99,7 +99,7 @@ into this repo when you confirm; blog then removes its copies.
 Blocking time comes out up to 150 ms too high because four pages run side by side. The sentence "Speed is good" in
 `/srv/share/blog/seo/search-console-2026-12-24.md` was written before this measurement and is wrong.
 
-Old owner stops: ____. New owner confirmed: ____.
+Old owner stops: 2026-12-25 (blog). New owner confirmed: 2026-12-25 (louie-site).
 
 ## Open rows
 

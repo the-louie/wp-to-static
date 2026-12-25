@@ -1,5 +1,6 @@
 # Backlog — done log (what was done, newest first)
 
+- 2026-12-25 · Took over automatic publishing, the site builder, the theme, redirects and page speed from blog; both sessions wrote the date in the handover. No job or cron line was changed. · evidence: `docs/handover/blog.md` sections 1 to 5 · differs: crosslink_mestalk.py stays with blog until its cron line is removed after 2026-12-29 · (was B-016 "Confirm the takeover from blog")
 - 2026-11-24 · Put the tag sitemap back, after all 35 tag pages got their own canonical and heading in the theme; the empty category uncategorised was excluded. · evidence: b60630a, `mirror.SITEMAP_PROVIDERS` checked 2026-12-25 · (was B-011 "Restore the post_tag sitemap once tag pages are real")
 - 2026-11-24 · Removed the three `/lost` lines from robots.txt, after nginx answered a real 404 and the page got noindex. · evidence: b60630a, `_overlay/robots.txt` checked 2026-12-25 · (was B-010 "Remove the /lost disallows from robots.txt")
 - 2026-11-24 · Took the tag sitemap out of the build. · evidence: faec6f8 · differs: reversed the same day by B-011 · (was B-009 "Drop the post_tag sitemap from the build")

@@ -1,6 +1,6 @@
 # Backlog
 
-Next ID: **B-020**
+Next ID: **B-021**
 
 Open rows only, priority order, everything not in the active sprint. IDs are issued once and never reused.
 Finished and dropped rows: [backlog-done.md](./backlog-done.md). Each blocked row says what it waits for.
@@ -19,6 +19,9 @@ the dev WordPress and the code. The font comes first: it is what makes the pages
       measured 18 and 17 kB), add `font-display: swap`, keep the `eisai-child/assets/` source path that the build turns into
       `/assets/`. Check that every published title's characters are in the font and look at 390 and 1440 px.
       Done when live and `speed.js` shows the main content within 2.5 s on the front page and /category/projects/, phone and computer.
+- [ ] **B-020 · Build louie.se once after blog links WP 842 to WP 1309** · 0.5h · prio P2 · src: blog 2026-12-25 · waits for: 2026-12-29 after 15:49, blog's message with the operator's yes
+      WP 1309 (why I built MeshCore Sverige) goes live by itself at 15:49; check that it did. Then build and upload as in the handover,
+      section 2, and answer blog with the time and the check. Done when the live WP 842 page links to WP 1309.
 - [ ] **B-013 · Stop the page jumping 70 px on phones** · 2h · prio P3 · needs: B-012 · src: handover blog, open row 2 · waits for: question 124 (B)
       MAIN moves from 140 to 70 px when uikit starts the header. Reserve the header's final height in the CSS.
       Done when live and /projects/lou22-overview/ is under 0.1 layout shift on a phone (0.236 on 2026-12-24).

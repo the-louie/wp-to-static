@@ -1,7 +1,7 @@
 # Sprint 03 — louie-site owns the publishing and the speed tools
 
-**Status:** in progress (opened 2026-12-25)
-**Current ticket:** — (all tickets closed; closing qa running)
+**Status:** done (opened and closed 2026-12-25)
+**Current ticket:** —
 **Last completed:** T-03 (`done` — commit `e1b0eef`)
 **Budget:** 4.5h estimated (band 20–40h; every other row waits for an answer or a date)
 
@@ -23,3 +23,12 @@ no scheduled post misses its time.
 (none)
 
 ## Retro
+Shipped:
+- T-01: takeover from blog confirmed in writing at sections 1 to 5; no job, cron line or live file changed for it.
+- T-02: both checks run from `tools/`. Tests in the repo 180 → 195 (pytest) and 9 → 14 (speed.js).
+- T-03: the autopublish README lists the jobs that are in the crontab.
+- Outside the tickets, on the operator's typed word: `guard_lou22.py` and four old theme backups on docker4 deleted.
+
+qa: `__doc/code_reviews/20261225-1100_speed-and-redirect-checks.md`, 12 findings, 9 fixed, 3 accepted.
+Lesson: both checks turned a failed measurement into a good result (0 ms, or a removed host) → tests for each case, `tools/speed.test.js` and `tests/test_check_redirects.py`.
+Not shipped: nothing. Estimated 4.5 h, 3 of 3 tickets closed.

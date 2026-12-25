@@ -1,0 +1,289 @@
+{
+ "measured": "2026-12-25T09:26:13.838Z",
+ "runs": 2,
+ "profiles": {
+  "phone": {
+   "width": 412,
+   "height": 823,
+   "dpr": 1.75,
+   "mobile": true,
+   "cpu": 4,
+   "kbps": 1600,
+   "rtt": 150
+  },
+  "computer": {
+   "width": 1350,
+   "height": 940,
+   "dpr": 1,
+   "mobile": false,
+   "cpu": 1,
+   "kbps": 10000,
+   "rtt": 40
+  }
+ },
+ "limits": {
+  "lcp": 2500,
+  "cls": 0.1,
+  "tbt": 200
+ },
+ "results": [
+  {
+   "page": "/",
+   "profile": "phone",
+   "ttfb": 169,
+   "fcp": 714,
+   "lcp": 2030,
+   "cls": 0.081,
+   "tbt": 102,
+   "load": 19676,
+   "kb": 3775,
+   "requests": 17,
+   "lcpRange": [
+    2028,
+    2032
+   ],
+   "el": "H2 Favourite projects",
+   "biggest": [
+    "3345 kB Font https://louie.se/assets/MPLUSRounded1c-Medium.ttf",
+    "75 kB Font https://louie.se/assets/VCR_OSD_MONO_1.001.ttf",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/",
+   "profile": "computer",
+   "ttfb": 53,
+   "fcp": 234,
+   "lcp": 3588,
+   "cls": 0.056,
+   "tbt": 0,
+   "load": 3442,
+   "kb": 3958,
+   "requests": 20,
+   "lcpRange": [
+    3584,
+    3592
+   ],
+   "el": "IMG https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+   "biggest": [
+    "3345 kB Font https://louie.se/assets/MPLUSRounded1c-Medium.ttf",
+    "105 kB Image https://louie.se/content/uploads/2026/11/og-paperboard-720x378.png",
+    "75 kB Font https://louie.se/assets/VCR_OSD_MONO_1.001.ttf",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "52 kB Image https://louie.se/content/uploads/2026/11/og-nordpool-720x378.png"
+   ],
+   "over": [
+    "lcp"
+   ]
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "phone",
+   "ttfb": 165,
+   "fcp": 19948,
+   "lcp": 0,
+   "cls": 0.078,
+   "tbt": 58,
+   "load": 19753,
+   "kb": 3760,
+   "requests": 17,
+   "lcpRange": [
+    0,
+    0
+   ],
+   "el": "",
+   "biggest": [
+    "3345 kB Font https://louie.se/assets/MPLUSRounded1c-Medium.ttf",
+    "71 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-768x538.png",
+    "63 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-768x432.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2"
+   ],
+   "over": [
+    "lcp"
+   ]
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "computer",
+   "ttfb": 61,
+   "fcp": 3496,
+   "lcp": 3496,
+   "cls": 0.015,
+   "tbt": 0,
+   "load": 3382,
+   "kb": 3907,
+   "requests": 20,
+   "lcpRange": [
+    3488,
+    3504
+   ],
+   "el": "A Who am I?",
+   "biggest": [
+    "3344 kB Font https://louie.se/assets/MPLUSRounded1c-Medium.ttf",
+    "70 kB Image https://louie.se/content/uploads/2026/12/lou22-companion-boards-720x405.png",
+    "65 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-720x504.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "48 kB Image https://louie.se/content/uploads/2026/12/upkeep-watchdog-docs-720x405.jpg"
+   ],
+   "over": [
+    "lcp"
+   ]
+  },
+  {
+   "page": "/projects/stafett/",
+   "profile": "phone",
+   "ttfb": 161,
+   "fcp": 688,
+   "lcp": 2018,
+   "cls": 0.078,
+   "tbt": 0,
+   "load": 2180,
+   "kb": 347,
+   "requests": 15,
+   "lcpRange": [
+    2016,
+    2020
+   ],
+   "el": "P A guy from the Makerspace has been asking me about MeshCore ",
+   "biggest": [
+    "48 kB Image https://louie.se/content/uploads/2026/12/delivery-states.png",
+    "46 kB Image https://louie.se/content/uploads/2026/12/set-it-for-sweden.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/stafett/",
+   "profile": "computer",
+   "ttfb": 52,
+   "fcp": 228,
+   "lcp": 454,
+   "cls": 0.015,
+   "tbt": 0,
+   "load": 432,
+   "kb": 347,
+   "requests": 15,
+   "lcpRange": [
+    448,
+    460
+   ],
+   "el": "P A guy from the Makerspace has been asking me about MeshCore ",
+   "biggest": [
+    "48 kB Image https://louie.se/content/uploads/2026/12/delivery-states.png",
+    "46 kB Image https://louie.se/content/uploads/2026/12/set-it-for-sweden.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/lou22-overview/",
+   "profile": "phone",
+   "ttfb": 167,
+   "fcp": 698,
+   "lcp": 2024,
+   "cls": 0.261,
+   "tbt": 8,
+   "load": 2089,
+   "kb": 330,
+   "requests": 14,
+   "lcpRange": [
+    2024,
+    2024
+   ],
+   "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
+   "biggest": [
+    "78 kB Image https://louie.se/content/uploads/2026/12/lou-firmware-picker.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2"
+   ],
+   "over": [
+    "cls"
+   ]
+  },
+  {
+   "page": "/projects/lou22-overview/",
+   "profile": "computer",
+   "ttfb": 53,
+   "fcp": 234,
+   "lcp": 446,
+   "cls": 0.015,
+   "tbt": 0,
+   "load": 424,
+   "kb": 330,
+   "requests": 14,
+   "lcpRange": [
+    440,
+    452
+   ],
+   "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
+   "biggest": [
+    "78 kB Image https://louie.se/content/uploads/2026/12/lou-firmware-picker.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/kobo-weather/",
+   "profile": "phone",
+   "ttfb": 160,
+   "fcp": 794,
+   "lcp": 2022,
+   "cls": 0.078,
+   "tbt": 0,
+   "load": 18666,
+   "kb": 4011,
+   "requests": 20,
+   "lcpRange": [
+    2020,
+    2024
+   ],
+   "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
+   "biggest": [
+    "3457 kB Media https://louie.se/content/uploads/2022/12/PXL_20210117_133859838.mp4",
+    "89 kB Image https://louie.se/content/uploads/2022/11/kobo_yr-768x1024.jpg",
+    "86 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2_qr-768x1025.jpg",
+    "60 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2-768x1025.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/kobo-weather/",
+   "profile": "computer",
+   "ttfb": 56,
+   "fcp": 306,
+   "lcp": 642,
+   "cls": 0.015,
+   "tbt": 0,
+   "load": 3544,
+   "kb": 4597,
+   "requests": 20,
+   "lcpRange": [
+    600,
+    684
+   ],
+   "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
+   "biggest": [
+    "3459 kB Media https://louie.se/content/uploads/2022/12/PXL_20210117_133859838.mp4",
+    "477 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2_qr.jpg",
+    "292 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2.jpg",
+    "49 kB Image https://louie.se/content/uploads/2022/11/kobo_yr-540x720.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2"
+   ],
+   "over": []
+  }
+ ]
+}

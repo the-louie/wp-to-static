@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Page speed of louie.se, measured with Chrome on this machine (no Google API).
-// Usage: node speed.js [--runs N] [path ...]     writes speed/speed-<date>.json and prints a table
+// Usage: node speed.js [--runs N] [path ...]     writes speed/speed-<date>-<time>.json and prints a table
 //
 // These are lab figures from one machine on a slowed-down line. They show which page is slow and
 // why, and can be compared with each other over time. They are not what real visitors get.
+// Frames from another site are neither slowed down nor fully counted; louie.se's standard pages have none.
 const fs = require('fs');
 const path = require('path');
 
@@ -17,6 +18,7 @@ const PROFILES = {
 // Checked 2026-12-24 against one page at a time: LCP within 10 %, CLS within 0.01. Blocking time (tbt)
 // comes out up to 150 ms too high, so run one page alone before acting on it.
 const PARALLEL = 4;
+const MAX_WAIT = 30000;
 const LIMITS = { lcp: 2500, cls: 0.1, tbt: 200 }; // Google's limits for "good"
 
 function median(xs) {
@@ -27,7 +29,7 @@ function median(xs) {
 }
 
 function overLimits(r) {
-  // No largest paint reported means it came later than we waited, so it counts as too slow, not as 0 ms.
+  // 0 means that no largest paint was reported, so it counts as too slow, not as fast.
   return Object.keys(LIMITS).filter((k) => r[k] > LIMITS[k] || (k === 'lcp' && !r[k]));
 }
 
@@ -43,22 +45,43 @@ async function load(browser, url, p) {
     });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: p.cpu });
     const files = new Map();
-    cdp.on('Network.responseReceived', (e) => files.set(e.requestId, { url: e.response.url, type: e.type, bytes: 0 }));
+    // Requests still under way. Video is left out: a player keeps its download open for as long as it likes.
+    const open = new Set();
+    cdp.on('Network.requestWillBeSent', (e) => { if (e.type !== 'Media') open.add(e.requestId); });
+    cdp.on('Network.loadingFinished', (e) => open.delete(e.requestId));
+    cdp.on('Network.loadingFailed', (e) => open.delete(e.requestId));
+    // Pictures written into the page itself (data:) are not downloads.
+    cdp.on('Network.responseReceived', (e) => { if (!e.response.url.startsWith('data:')) files.set(e.requestId, { url: e.response.url, type: e.type, bytes: 0 }); });
+    // Counted as it arrives, because a cancelled download never gets the final figure below.
+    cdp.on('Network.dataReceived', (e) => { if (files.has(e.requestId)) files.get(e.requestId).bytes += e.encodedDataLength; });
     cdp.on('Network.loadingFinished', (e) => { if (files.has(e.requestId)) files.get(e.requestId).bytes = e.encodedDataLength; });
     await page.evaluateOnNewDocument(() => {
       window.__v = { lcp: 0, el: '', cls: 0, tbt: 0 };
       new PerformanceObserver((l) => l.getEntries().forEach((e) => {
         window.__v.lcp = e.startTime;
-        window.__v.el = `${e.element ? e.element.tagName : '?'} ${e.url || (e.element ? e.element.textContent.trim().slice(0, 60) : '')}`;
+        window.__v.el = `${e.element ? e.element.tagName : '?'} ${e.url.slice(0, 200) || (e.element ? e.element.textContent.trim().slice(0, 60) : '')}`;
       })).observe({ type: 'largest-contentful-paint', buffered: true });
-      new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__v.cls += e.value; }))
+      // Google's figure is the worst group of shifts: less than 1 s between them and at most 5 s in all.
+      const group = { sum: 0, first: 0, last: -Infinity };
+      new PerformanceObserver((l) => l.getEntries().forEach((e) => {
+        if (e.hadRecentInput) return;
+        if (e.startTime - group.last >= 1000 || e.startTime - group.first >= 5000) { group.sum = 0; group.first = e.startTime; }
+        group.last = e.startTime;
+        group.sum += e.value;
+        window.__v.cls = Math.max(window.__v.cls, group.sum);
+      }))
         .observe({ type: 'layout-shift', buffered: true });
       new PerformanceObserver((l) => l.getEntries().forEach((e) => { window.__v.tbt += Math.max(0, e.duration - 50); }))
         .observe({ type: 'longtask', buffered: true });
     });
     const res = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
     if (!res || res.status() !== 200) throw new Error(`${url}: status ${res && res.status()}`);
-    await new Promise((r) => setTimeout(r, 3000)); // late pictures and shifts
+    const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+    await pause(3000); // late pictures and shifts
+    // A picture that is still on its way can become the largest paint, so wait for it, at most MAX_WAIT.
+    for (const end = Date.now() + MAX_WAIT; open.size && Date.now() < end;) await pause(250);
+    if (open.size) throw new Error(`${url}: a download was not finished ${(MAX_WAIT + 3000) / 1000} s after the page had loaded`);
+    await pause(500); // time to paint it
     const v = await page.evaluate(() => {
       const n = performance.getEntriesByType('navigation')[0];
       const f = performance.getEntriesByName('first-contentful-paint')[0];
@@ -79,6 +102,9 @@ function summarize(runs) {
   for (const k of ['ttfb', 'fcp', 'lcp', 'cls', 'tbt', 'load', 'kb', 'requests']) {
     out[k] = k === 'cls' ? Number(median(runs.map((r) => r[k])).toFixed(3)) : Math.round(median(runs.map((r) => r[k])));
   }
+  // A run without a largest paint (0) must not pull the median down, so it counts as the slowest one.
+  const lcp = median(runs.map((r) => r.lcp || Infinity));
+  out.lcp = Number.isFinite(lcp) ? Math.round(lcp) : 0;
   const last = runs[runs.length - 1];
   return { ...out, lcpRange: [Math.min(...runs.map((r) => r.lcp)), Math.max(...runs.map((r) => r.lcp))].map(Math.round), el: last.el, biggest: last.biggest };
 }
@@ -121,13 +147,13 @@ async function main(argv, { base = BASE, dir = path.join(__dirname, 'speed') } =
   try {
     await Promise.all(Array.from({ length: PARALLEL }, worker));
     for (const r of results) {
-      console.log(`${r.page} ${r.profile}: LCP ${r.lcp || 'later than the wait'} ms (${r.lcpRange.join('-')}), FCP ${r.fcp}, CLS ${r.cls}, TBT ${r.tbt}, load ${r.load}, ${r.kb} kB, ${r.requests} files, over: ${r.over.join(' ') || 'none'} | ${r.el}`);
+      console.log(`${r.page} ${r.profile}: LCP ${r.lcp || 'not reported, 0'} ms (${r.lcpRange.join('-')}), FCP ${r.fcp}, CLS ${r.cls}, TBT ${r.tbt}, load ${r.load}, ${r.kb} kB, ${r.requests} files, over: ${r.over.join(' ') || 'none'} | ${r.el}`);
     }
   } finally {
     await browser.close();
   }
   fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, `speed-${new Date().toLocaleDateString('sv-SE')}.json`);
+  const file = path.join(dir, `speed-${new Date().toLocaleString('sv-SE').replace(' ', '-').replaceAll(':', '')}.json`);
   fs.writeFileSync(file, JSON.stringify({ measured: new Date().toISOString(), runs: args.runs, profiles: PROFILES, limits: LIMITS, results }, null, 1));
   console.log(file);
   return file;

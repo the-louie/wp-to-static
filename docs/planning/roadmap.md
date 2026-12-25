@@ -2,7 +2,7 @@
 
 ## Current position
 **Active sprint:** [Sprint 05](./sprints/sprint-05.md) — in progress.
-**Current ticket:** Sprint 05 T-03 (`in-progress` — Remove the GPS position from published photos).
+**Current ticket:** — (Sprint 05, closing qa).
 **Last completed:** Sprint 04 T-03.
 
 ## Sprints

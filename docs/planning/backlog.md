@@ -1,6 +1,6 @@
 # Backlog
 
-Next ID: **B-029**
+Next ID: **B-030**
 
 Open rows only, priority order, everything not in the active sprint. IDs are issued once and never reused.
 Finished and dropped rows: [backlog-done.md](./backlog-done.md). Each blocked row says what it waits for.
@@ -30,3 +30,6 @@ for a date.
 - [ ] **B-028 · Decide what to do with the old folder `/wp-content/` on the live site** · 1h · prio P3 · src: Sprint 05 T-03 · waits for: 2027-01-07
       nginx on static5 serves `www2/wp-content/` directly, with files from before the paths were renamed. `_server/louie-legacy-paths.conf`, which would
       point those addresses at `content/`, is not in the configuration. Compare the folders, then ask hosting (configuration) and the operator (deletion), with B-015.
+- [ ] **B-029 · Close `/dumpster/` on louie.se to the public** · 1h · prio P1 · src: Sprint 05 T-03 · waits for: question 192
+      The nginx rule is in `louie.se.conf` on static5, which is root's, so hosting makes the change. Keep `misc/jpeg-distort/` open: post WP 89 loads its demo
+      from there, the only link in all posts and pages. Visitors' use in the logs since 2 November: mostly that demo; 25 requests to `pics/trafping`.

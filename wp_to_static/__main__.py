@@ -15,7 +15,7 @@ import urllib.request
 from dataclasses import replace
 from pathlib import Path
 
-from . import bake, feeds, mirror, overlay, pictures, publish, scrub, verify, wpapi
+from . import bake, feeds, mirror, overlay, pictures, positions, publish, scrub, verify, wpapi
 from .config import Config
 from .report import Report
 from .rewrite import FeedLink, rewrite_css, rewrite_html, rewrite_xml, site_feed_links
@@ -31,6 +31,7 @@ STAGES = (
     "scrub",
     "pictures",
     "overlay",
+    "positions",
     "bake",
     "verify",
     "upload",
@@ -229,6 +230,16 @@ def build(cfg: Config, stages: set[str], args: argparse.Namespace) -> int:
     if "overlay" in stages:
         copied = overlay.apply_overlay(cfg)
         log(f"overlay: {', '.join(copied)}")
+
+    # After pictures and overlay, so that every file that is published is searched.
+    if "positions" in stages:
+        stats = positions.clean_tree(cfg)
+        log(f"positions: {stats.summary()}")
+        if stats.left:
+            report.error(
+                f"{len(stats.left)} files still show where they were taken: "
+                + ", ".join(stats.left[:5])
+            )
 
     if "bake" in stages:
         log("baking" + ("" if cfg.minify else " (minification disabled)"))

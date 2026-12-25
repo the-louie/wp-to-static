@@ -27,6 +27,3 @@ for a date.
       `backlog.md` line 3 and `docs/planning/roadmap.md` line 9 there: the report is now in `/srv/share/blog/reports/`.
 - [ ] **B-026 · Ask whether today's theme backups on docker4 may be deleted** · 0.5h · prio P3 · src: Sprint 04 · waits for: 2027-01-08
       `/docker/louie-se/theme-backups/20261225-*`, 6 folders, all the same as versions in the theme's git. Ask with B-015.
-- [ ] **B-027 · Remove the GPS position from the photos the site publishes** · 2h · prio P1 · src: review in Sprint 05 · waits for: question 190
-      475 JPG files from 96 photos in `/content/uploads/` hold the position where they were taken (2020/08 to 2025/03). Remove it in the build
-      without converting the picture again, keep the orientation. After the upload: check a live file, and ask who can clear Cloudflare's cache.

@@ -1,0 +1,281 @@
+{
+ "measured": "2026-12-25T10:43:31.326Z",
+ "runs": 2,
+ "profiles": {
+  "phone": {
+   "width": 412,
+   "height": 823,
+   "dpr": 1.75,
+   "mobile": true,
+   "cpu": 4,
+   "kbps": 1600,
+   "rtt": 150
+  },
+  "computer": {
+   "width": 1350,
+   "height": 940,
+   "dpr": 1,
+   "mobile": false,
+   "cpu": 1,
+   "kbps": 10000,
+   "rtt": 40
+  }
+ },
+ "limits": {
+  "lcp": 2500,
+  "cls": 0.1,
+  "tbt": 200
+ },
+ "results": [
+  {
+   "page": "/",
+   "profile": "phone",
+   "ttfb": 161,
+   "fcp": 694,
+   "lcp": 694,
+   "cls": 0.018,
+   "tbt": 54,
+   "load": 2181,
+   "kb": 319,
+   "requests": 17,
+   "lcpRange": [
+    692,
+    696
+   ],
+   "el": "P Here I have collected some of my favourite projects that I’v",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "43 kB Document https://louie.se/",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/",
+   "profile": "computer",
+   "ttfb": 52,
+   "fcp": 232,
+   "lcp": 412,
+   "cls": 0.035,
+   "tbt": 0,
+   "load": 474,
+   "kb": 335,
+   "requests": 20,
+   "lcpRange": [
+    224,
+    600
+   ],
+   "el": "H1 The Louie",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "43 kB Document https://louie.se/",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "phone",
+   "ttfb": 161,
+   "fcp": 698,
+   "lcp": 698,
+   "cls": 0.008,
+   "tbt": 1,
+   "load": 2035,
+   "kb": 317,
+   "requests": 17,
+   "lcpRange": [
+    692,
+    704
+   ],
+   "el": "P Here I post completed and successful projects, things that t",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2",
+    "39 kB Document https://louie.se/category/projects/"
+   ],
+   "over": []
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "computer",
+   "ttfb": 53,
+   "fcp": 230,
+   "lcp": 238,
+   "cls": 0.003,
+   "tbt": 0,
+   "load": 496,
+   "kb": 371,
+   "requests": 20,
+   "lcpRange": [
+    228,
+    248
+   ],
+   "el": "IMG https://louie.se/content/uploads/2026/12/dark-and-bright-day-720x504.png.webp",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2",
+    "39 kB Document https://louie.se/category/projects/"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/stafett/",
+   "profile": "phone",
+   "ttfb": 159,
+   "fcp": 672,
+   "lcp": 672,
+   "cls": 0,
+   "tbt": 0,
+   "load": 1919,
+   "kb": 287,
+   "requests": 15,
+   "lcpRange": [
+    672,
+    672
+   ],
+   "el": "P A guy from the Makerspace has been asking me about MeshCore ",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2",
+    "40 kB Document https://louie.se/projects/stafett/"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/stafett/",
+   "profile": "computer",
+   "ttfb": 51,
+   "fcp": 210,
+   "lcp": 210,
+   "cls": 0,
+   "tbt": 0,
+   "load": 417,
+   "kb": 287,
+   "requests": 15,
+   "lcpRange": [
+    196,
+    224
+   ],
+   "el": "P A guy from the Makerspace has been asking me about MeshCore ",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2",
+    "40 kB Document https://louie.se/projects/stafett/"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/lou22-overview/",
+   "profile": "phone",
+   "ttfb": 161,
+   "fcp": 674,
+   "lcp": 674,
+   "cls": 0.001,
+   "tbt": 0,
+   "load": 1927,
+   "kb": 271,
+   "requests": 14,
+   "lcpRange": [
+    672,
+    676
+   ],
+   "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2",
+    "39 kB Document https://louie.se/projects/lou22-overview/"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/lou22-overview/",
+   "profile": "computer",
+   "ttfb": 50,
+   "fcp": 214,
+   "lcp": 214,
+   "cls": 0,
+   "tbt": 0,
+   "load": 421,
+   "kb": 271,
+   "requests": 14,
+   "lcpRange": [
+    208,
+    220
+   ],
+   "el": "P I help build the “lou” firmware, our own builds of MeshCore ",
+   "biggest": [
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "42 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizYRExUiTo99u79D0e0x8mI.woff2",
+    "40 kB Document https://louie.se/projects/lou22-overview/"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/kobo-weather/",
+   "profile": "phone",
+   "ttfb": 161,
+   "fcp": 726,
+   "lcp": 726,
+   "cls": 0,
+   "tbt": 0,
+   "load": 18242,
+   "kb": 3897,
+   "requests": 20,
+   "lcpRange": [
+    716,
+    736
+   ],
+   "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
+   "biggest": [
+    "3457 kB Media https://louie.se/content/uploads/2022/12/PXL_20210117_133859838.mp4",
+    "49 kB Image https://louie.se/content/uploads/2022/11/kobo_yr-768x1024.jpg.webp",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "45 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2_qr-768x1025.jpg.webp",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/projects/kobo-weather/",
+   "profile": "computer",
+   "ttfb": 50,
+   "fcp": 280,
+   "lcp": 280,
+   "cls": 0,
+   "tbt": 0,
+   "load": 2973,
+   "kb": 3877,
+   "requests": 20,
+   "lcpRange": [
+    268,
+    292
+   ],
+   "el": "P A couple of years ago I saw that a store sold Kobo eInk read",
+   "biggest": [
+    "3443 kB Media https://louie.se/content/uploads/2022/12/PXL_20210117_133859838.mp4",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "45 kB Media https://louie.se/content/uploads/2022/12/PXL_20210117_133859838.mp4",
+    "45 kB Image https://louie.se/content/uploads/2022/11/kobo_yr2_qr-768x1025.jpg.webp",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2"
+   ],
+   "over": []
+  }
+ ]
+}

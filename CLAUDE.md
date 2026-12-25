@@ -66,3 +66,16 @@ site, so run one by hand only on the operator's go.
 - Feeds are generated, not scraped, and cross-checked against WordPress's own
   feeds each build. `guid` values are copied verbatim — never rewrite them.
 - Do not put secrets (the API secret, ssh keys) in the repo or in any note.
+
+## The louie-site session
+This folder is home to the session `louie-site`: louie.se's site builder (here), WordPress theme (`../wp-louie.se-2025`),
+automatic publishing (`autopublish/`) and its timers, page speed and redirects. The texts are blog's, the servers hosting's and home's.
+
+## How this session works
+- Its duties are the row in `/code/__project_manager/louie/SESSIONS.md`. Anything outside goes to the session that has it, or to PM.
+- Work runs through `sprint-superloop` over `docs/planning/` (global CLAUDE.md).
+- PM starts and suspends this session. Keep everything needed to go on in files (`docs/`, the vault), not only in the
+  conversation. Timers live in systemd or cron, never only in the session: they stop when it is suspended.
+- Read `docs/handover/` first: what the earlier owners wrote. A job, timer or script is yours only when its old owner and
+  you have both confirmed the takeover in that file. Until then the old owner runs it.
+- Commits: author `The louie <github@louie.se>`, no Claude lines. The operator pushes.

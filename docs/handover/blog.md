@@ -62,6 +62,9 @@ Old owner stops: 2026-12-25 (blog). New owner confirmed: 2026-12-25 (louie-site)
 - Live copy on dev: docker4, `/docker/louie-se/html/wp-content/themes/louie-theme`. Until now: backup of the file, scp as root
   (ssh alias `docker4`), `php -l` in the container `louie-se-wp`, look at dev, then a build. docker4 belongs to `home`
   (`hosting` until home has started), so agree with them on how you get in.
+- Agreed with hosting 2026-12-25, until home takes over docker4: same way as before, only in the theme folder. Backups go outside
+  the web folder (`/docker/louie-se/theme-backups/`), check the size of what arrived before moving it into place, keep the owner
+  www-data, no restart. Container, compose, database and nginx-proxy go through hosting.
 - Compare the live file with git before you copy. hosting has changed `header.php` on the server before (Plausible, 2026-12-14).
 - Tag pages take their introduction from the tag's description (2026-12-24). The front page shows the posts tagged
   `_featured` (id 33), 17 on 2026-12-24 and an 18th with WP 1309 on 2026-12-29.

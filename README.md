@@ -237,6 +237,17 @@ replacement for one. Deploying them is a manual step, documented in
 Everything runs against fixtures; no WordPress required, and no shell or Node
 toolchain either.
 
+## Checks of the live site
+
+```sh
+python3 tools/check_redirects.py            # the old addresses and every page in the sitemaps, 173 requests
+node tools/speed.js [--runs N] [path ...]   # page speed in Chrome, about 75 s for the 5 standard pages
+node --test tools/speed.test.js             # tests for speed.js; needs Chrome and Puppeteer
+```
+
+Both only read. `speed.js` saves its figures in `tools/speed/`. Its blocking time comes out up to 150 ms too
+high because four pages run side by side, so run one page alone before acting on it.
+
 During the port, `tests/test_rewrite.py` also ran the original `textreplace_*.sh`
 scripts and asserted the Python produced byte-identical output. That proof did
 its job — the equivalence held right up to the moment the shell scripts were

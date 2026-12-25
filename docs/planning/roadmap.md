@@ -2,8 +2,8 @@
 
 ## Current position
 **Active sprint:** [Sprint 06](./sprints/sprint-06.md) — in progress.
-**Current ticket:** T-04 (`in-progress` — Ask whether the site backup and the theme backups may be deleted)
-**Last completed:** T-03 (`done` — commit `64ed1f3`)
+**Current ticket:** —
+**Last completed:** T-04 (`done` — commit `8b25426`)
 
 ## Sprints
 | Sprint | Goal | Status |

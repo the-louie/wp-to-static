@@ -65,6 +65,8 @@ site, so run one by hand only on the operator's go.
   not prove the generator still produces it — clear stale files by path.
 - Feeds are generated, not scraped, and cross-checked against WordPress's own
   feeds each build. `guid` values are copied verbatim — never rewrite them.
+- Cron (`autopublish/`) builds from this working tree, not from a commit. Before you leave changes in `wp_to_static/` half finished, check that
+  no scheduled post is due (2026-12-25).
 - Do not put secrets (the API secret, ssh keys) in the repo or in any note.
 
 ## The louie-site session

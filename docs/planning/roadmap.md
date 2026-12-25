@@ -2,7 +2,7 @@
 
 ## Current position
 **Active sprint:** [Sprint 06](./sprints/sprint-06.md) — in progress.
-**Current ticket:** T-02 (`todo` — Correct the path of the SEO report in the old theme repository)
+**Current ticket:** T-02 (`in-progress` — Correct the path of the SEO report in the old theme repository)
 **Last completed:** T-01 (`done` — commit `abcf208`)
 
 ## Sprints

@@ -15,4 +15,4 @@
 | [05](./sprints/sprint-05.md) | Lists shown at once, and lighter pictures | done |
 
 ## Later (sketch)
-- **Sprint 06** goal line: the rows with dates, from 2026-12-29 on (B-029 when question 192 is answered, B-019, B-020, then B-014, B-015, B-024, B-026).
+- **Sprint 06** goal line: the rows with dates, from 2026-12-29 on (B-019, B-020, then B-014, B-015, B-024, B-026).

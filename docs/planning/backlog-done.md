@@ -1,5 +1,6 @@
 # Backlog — done log (what was done, newest first)
 
+- 2026-12-25 · DROPPED: a change of the server rule described in question 192. Nothing was changed; it is meant to be as it is. · decided by: operator, "C it is intentional" · (was B-029 "Change the server rule described in question 192")
 - 2026-12-25 · Removed the GPS position from all 956 photos and videos on the live site that had one, and from every build from now on; 0 left, counted by download after the cache was cleared. · evidence: 24ed87e, 26 tests, count of 956 downloads · (was B-027 "Remove the GPS position from the photos the site publishes") · decided by: operator "190 A" · differs: 956 files instead of 475, as an old public folder and a video were found too
 - 2026-12-25 · Gave the pages WebP copies and a 480 px size of their pictures: 395 → 105 MB, files too large 94 → 10 of 331. · evidence: 3b914aa, `tools/pictures.js`, 242 tests · (was B-025 "WebP copies and a 480 px size in the site builder") · decided by: operator "174 A"
 - 2026-12-25 · Showed the category, tag and /blog/ lists at once, without the fade-in; main content of /category/projects/ on a phone after 0.71 s (first text 2.75 s before), and the list shows with scripts off. · evidence: theme e7a4057, `tools/speed/speed-2026-12-25-113110.json` · (was B-023 "Show category and tag pages at once") · decided by: operator "173 A"

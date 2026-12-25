@@ -29,8 +29,9 @@ the dev WordPress and the code. The font comes first: it is what makes the pages
 - [ ] **B-013 · Stop the page jumping 70 px on phones** · 2h · prio P3 · needs: B-012 · src: handover blog, open row 2 · operator 2026-12-25: go, see B-012
       MAIN moves from 140 to 70 px when uikit starts the header. Reserve the header's final height in the CSS.
       Done when live and /projects/lou22-overview/ is under 0.1 layout shift on a phone (0.236 on 2026-12-24).
-- [ ] **B-014 · Remove the style sheet backup on docker4** · 0.5h · prio P3 · src: handover blog, open row 3 · waits for: question 127 (typed) and 2027-01-07
-      `/root/style.css.louie-theme.bak-20261224`, the same as git c73b440 according to blog: compare before deleting.
+- [ ] **B-014 · Remove the style sheet backup on docker4** · 0.5h · prio P3 · src: handover blog, open row 3 · waits for: 2027-01-08
+      `/root/style.css.louie-theme.bak-20261224`. Same sha256 as git c73b440 on 2026-12-25.
+      Operator, typed 2026-12-25: "question 127, delete after jan 7". Delete only this file, without asking again.
 - [ ] **B-015 · Ask whether the 1.1 GB site backup may be deleted** · 0.5h · prio P3 · src: handover blog, open row 4 · waits for: 2027-01-07
       `/code/misc/blog/backups/www2-20261224-before-seo.tgz`. On that date: add a typed question to the board, delete on a yes.
 - [ ] **B-021 · Remove four old backup files from the theme folder on docker4** · 0.5h · prio P3 · src: hosting 2026-12-25, Sprint 03 T-01 · waits for: question 165 (typed)

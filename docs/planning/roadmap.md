@@ -2,7 +2,7 @@
 
 ## Current position
 **Active sprint:** [Sprint 03](./sprints/sprint-03.md) — in progress.
-**Current ticket:** Sprint 03 T-02 (`todo` — Take the speed and redirect checks into this repo).
+**Current ticket:** Sprint 03 T-02 (`in-progress` — Take the speed and redirect checks into this repo).
 **Last completed:** Sprint 03 T-01 (takeover confirmed).
 
 ## Sprints

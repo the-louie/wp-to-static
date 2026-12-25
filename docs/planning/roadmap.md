@@ -2,7 +2,7 @@
 
 ## Current position
 **Active sprint:** [Sprint 05](./sprints/sprint-05.md) — in progress.
-**Current ticket:** Sprint 05 T-01 (`in-progress` — Show category and tag pages at once).
+**Current ticket:** Sprint 05 T-02 (`in-progress` — WebP copies and a 480 px size).
 **Last completed:** Sprint 04 T-03.
 
 ## Sprints

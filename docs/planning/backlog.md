@@ -26,4 +26,4 @@ for a date.
 - [ ] **B-024 · Correct the path of the SEO report in the old theme repository** · 0.5h · prio P3 · src: blog 2026-12-25 · waits for: 2027-01-08 (the repository louie.se-2022-theme has uncommitted changes that aren't ours; look again then)
       `backlog.md` line 3 and `docs/planning/roadmap.md` line 9 there: the report is now in `/srv/share/blog/reports/`.
 - [ ] **B-026 · Ask whether today's theme backups on docker4 may be deleted** · 0.5h · prio P3 · src: Sprint 04 · waits for: 2027-01-08
-      `/docker/louie-se/theme-backups/20261225-*`, 5 folders, all the same as versions in the theme's git. Ask with B-015.
+      `/docker/louie-se/theme-backups/20261225-*`, 6 folders, all the same as versions in the theme's git. Ask with B-015.

@@ -1,0 +1,181 @@
+{
+ "measured": "2026-12-25T10:31:10.315Z",
+ "runs": 2,
+ "profiles": {
+  "phone": {
+   "width": 412,
+   "height": 823,
+   "dpr": 1.75,
+   "mobile": true,
+   "cpu": 4,
+   "kbps": 1600,
+   "rtt": 150
+  },
+  "computer": {
+   "width": 1350,
+   "height": 940,
+   "dpr": 1,
+   "mobile": false,
+   "cpu": 1,
+   "kbps": 10000,
+   "rtt": 40
+  }
+ },
+ "limits": {
+  "lcp": 2500,
+  "cls": 0.1,
+  "tbt": 200
+ },
+ "results": [
+  {
+   "page": "/",
+   "profile": "phone",
+   "ttfb": 165,
+   "fcp": 722,
+   "lcp": 722,
+   "cls": 0.018,
+   "tbt": 66,
+   "load": 2477,
+   "kb": 391,
+   "requests": 17,
+   "lcpRange": [
+    712,
+    732
+   ],
+   "el": "P Here I have collected some of my favourite projects that I’v",
+   "biggest": [
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js",
+    "44 kB Image https://louie.se/content/uploads/2026/12/mestalk-channel-720x450.png"
+   ],
+   "over": []
+  },
+  {
+   "page": "/",
+   "profile": "computer",
+   "ttfb": 58,
+   "fcp": 262,
+   "lcp": 262,
+   "cls": 0.035,
+   "tbt": 8,
+   "load": 674,
+   "kb": 574,
+   "requests": 20,
+   "lcpRange": [
+    248,
+    276
+   ],
+   "el": "H1 The Louie",
+   "biggest": [
+    "105 kB Image https://louie.se/content/uploads/2026/11/og-paperboard-720x378.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "52 kB Image https://louie.se/content/uploads/2026/11/og-nordpool-720x378.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "phone",
+   "ttfb": 164,
+   "fcp": 714,
+   "lcp": 714,
+   "cls": 0.008,
+   "tbt": 5,
+   "load": 2551,
+   "kb": 418,
+   "requests": 17,
+   "lcpRange": [
+    712,
+    716
+   ],
+   "el": "P Here I post completed and successful projects, things that t",
+   "biggest": [
+    "65 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-720x504.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2",
+    "44 kB Script https://louie.se/content/themes/louie-theme/assets/js/uikit.min.js"
+   ],
+   "over": []
+  },
+  {
+   "page": "/category/projects/",
+   "profile": "computer",
+   "ttfb": 61,
+   "fcp": 266,
+   "lcp": 296,
+   "cls": 0.003,
+   "tbt": 0,
+   "load": 602,
+   "kb": 581,
+   "requests": 20,
+   "lcpRange": [
+    292,
+    300
+   ],
+   "el": "IMG https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+   "biggest": [
+    "70 kB Image https://louie.se/content/uploads/2026/12/lou22-companion-boards-720x405.png",
+    "65 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-720x504.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "48 kB Image https://louie.se/content/uploads/2026/12/upkeep-watchdog-docs-720x405.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/blog/",
+   "profile": "phone",
+   "ttfb": 158,
+   "fcp": 704,
+   "lcp": 704,
+   "cls": 0.002,
+   "tbt": 2,
+   "load": 2806,
+   "kb": 469,
+   "requests": 17,
+   "lcpRange": [
+    676,
+    732
+   ],
+   "el": "DIV It started with me, a 433 MHz dongle from Telldus and a hand",
+   "biggest": [
+    "70 kB Image https://louie.se/content/uploads/2026/12/lou22-companion-boards-720x405.png",
+    "65 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-720x504.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2",
+    "44 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79D0KExQ.woff2"
+   ],
+   "over": []
+  },
+  {
+   "page": "/blog/",
+   "profile": "computer",
+   "ttfb": 50,
+   "fcp": 230,
+   "lcp": 304,
+   "cls": 0.008,
+   "tbt": 0,
+   "load": 620,
+   "kb": 604,
+   "requests": 21,
+   "lcpRange": [
+    276,
+    332
+   ],
+   "el": "IMG https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+   "biggest": [
+    "70 kB Image https://louie.se/content/uploads/2026/12/lou22-companion-boards-720x405.png",
+    "65 kB Image https://louie.se/content/uploads/2026/12/dark-and-bright-day-720x504.png",
+    "56 kB Image https://louie.se/content/uploads/2026/12/stafett-screens-1600-720x405.png",
+    "48 kB Image https://louie.se/content/uploads/2026/12/upkeep-watchdog-docs-720x405.jpg",
+    "46 kB Font https://fonts.gstatic.com/s/ptsans/v18/jizfRExUiTo99u79B_mh0O6tLQ.woff2"
+   ],
+   "over": []
+  }
+ ]
+}

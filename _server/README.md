@@ -13,7 +13,7 @@ nothing, and because it sat in `_overlay/` it was published at
 | File | Purpose |
 |---|---|
 | `louie-feeds.conf` | feed Content-Types, `index.xml` directory index, feed-only CORS |
-| `louie-legacy-paths.conf` | keeps `/wp-content/` and `/wp-includes/` URLs alive after the scrub rename |
+| `louie-legacy-paths.conf` | **not installed, and not needed**: see below |
 | `louie-old-addresses.conf` | 14 old addresses that redirect to the page that replaced them; live as `old-addresses.conf` since 2026-12-24 |
 | `louie-security-headers.conf` | the security headers, included from both places below |
 
@@ -22,16 +22,22 @@ Neither is a server block. They set no `listen`, `ssl_*` or `server_name`, so
 they cannot clobber TLS, user-agent filtering, `.well-known` handling, or
 anything else already configured.
 
-## Order matters
+## The old `/wp-content/` addresses
 
-`louie-legacy-paths.conf` must be installed **before** the first scrubbed build
-is uploaded. The scrub renames `/wp-content/` to `/content/`; until the aliases
-are live, every already-published image URL 404s. Config first, upload second.
+The scrub renames `/wp-content/` to `/content/`. The old addresses still work, because the upload never deletes: the
+folders `wp-content/` and `wp-includes/` from before the rename are still on the server and are served as they are.
+Decided 2026-12-25: leave them.
+
+- 924 files, 522 MB. 888 are the same as in `/content/`; 31 exist only there, 13 of them pictures.
+- They are used: about 15,000 answered requests in 61 days, search engines included.
+- `louie-legacy-paths.conf` would point the addresses at `content/` and `inc/`. Don't install it as it is: those 31 files
+  would be gone, and there is no `inc/` on the server.
+- The build doesn't touch these folders. A change that must reach every published picture has to be made there too.
 
 ## Installing
 
 ```sh
-sudo cp louie-feeds.conf louie-security-headers.conf louie-legacy-paths.conf \
+sudo cp louie-feeds.conf louie-security-headers.conf \
     /usr/local/etc/nginx/sites/louie.se/
 ```
 
@@ -43,7 +49,6 @@ server {
 
     include sites/louie.se/headers.conf;
     include sites/louie.se/feeds.conf;
-    include sites/louie.se/legacy-paths.conf;
 }
 ```
 

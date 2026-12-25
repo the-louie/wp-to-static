@@ -166,8 +166,8 @@ The site is not WordPress any more, so it should not read like it. This is
 tidying, not concealment — nothing here tries to defeat fingerprinting.
 
 - `/wp-content/` → `/content/` and `/wp-includes/` → `/inc/`, on disk and in
-  every reference. `_server/louie-legacy-paths.conf` keeps the old URLs working,
-  because they appear in already-published feed items and in anything shared.
+  every reference. The old URLs keep working, because the old folders are
+  still on the server (`_server/README.md`).
 - `wp-block-*` → `blk-*`, remaining `wp-*` → `ui-*`, in CSS, markup and inline
   JS together, and in the post bodies the feeds carry inside CDATA — a feed
   item is a copy of the page, so it is scrubbed to match or `verify` (which

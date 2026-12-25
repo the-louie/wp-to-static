@@ -49,8 +49,8 @@ site, so run one by hand only on the operator's go.
   and the same secret in repo `.env` as `WPTS_API_SECRET` (gitignored).
 - `_overlay/` — files copied verbatim into the site (robots.txt, `.well-known`).
 - `_server/` — nginx include snippets, **deployed manually**, never rsynced.
-  `louie-legacy-paths.conf` must be live *before* the first scrubbed upload, or
-  already-published `/wp-content/` URLs 404.
+  `louie-legacy-paths.conf` is not installed: the old `/wp-content/` folder is still on
+  the server and stays there (`_server/README.md`).
 - `autopublish/` — cron jobs that put scheduled posts on the live site when their time comes; see its
   `README.md`. Run by the blog session (`/code/misc/blog/texts`).
 - `TODO.md` — carried-over review items. `__doc/code_reviews/` — past reviews.

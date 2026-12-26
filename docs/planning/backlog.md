@@ -21,6 +21,6 @@ The wait for the crontab lines (B-019) was our own caution and not needed: they 
       `/root/style.css.louie-theme.bak-20261224`, 282,512 bytes. Same sha256 as git c73b440 on 2026-12-25. Delete only this file,
       without asking again.
 - [ ] **B-030 · Delete the site copy, the theme backups and the crontab copy** · 0.5h · prio P3 · src: Sprint 06 T-04
-      WAITS (question 232)
-      Only what the answer allows, and not before 2027-01-08: `/code/misc/blog/backups/www2-20261224-before-seo.tgz`,
+      WAITS (date: 2027-01-08, operator typed 2026-12-26: "232 A: yes, delete all three backups on 8 January if nothing on louie.se has gone wrong by then")
+      First check that nothing on louie.se has gone wrong; if something has, delete nothing and ask. Delete only these three: `/code/misc/blog/backups/www2-20261224-before-seo.tgz`,
       `/docker/louie-se/theme-backups/20261225-*` on docker4 (6 folders), `/home/claude/crontab-backup-20261225-before-comments.txt`.
